@@ -4,9 +4,17 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Research</title>
+    <link href='https://fonts.googleapis.com/css?family=Roboto' rel='stylesheet'>
     <link rel="stylesheet" href="./main.css">
+    <style>
+      body {
+          font-family: 'Roboto';
+          font-size: 16px;
+      }
+    </style>
   </head>
   <body>
+    <button class="get-data">Get Data from API</button>
     <form id="form-2" style="margin: 10px 0;">
       <label class="">Nhap danh sach so o day: </label>
       <input name="list-number" class="list-number" type="text"/>
@@ -26,6 +34,7 @@
         >So can danh:
         <span class="number-play"></span>
       </span>
+      
       <span class="number"
         >So lan lap lai lon nhat:
         <span class="number-of-repeat"> </span>
@@ -33,6 +42,28 @@
       <span class="number"
         >So lan lap lai:
         <span class="number-of-repeat-now"> </span>
+      </span>
+    </div>
+    <div class="wrap taixiu">
+      <span class="taixiu-need-play"
+        >Tai Xiu can danh so 1:
+        <span class="number-need-play-1"></span>
+      </span>
+      <span class="taixiu-need-play"
+        >Tai Xiu can danh so 2:
+        <span class="number-need-play-2 bold"></span>
+      </span>
+      <span class="taixiu-need-play"
+        >Tai Xiu can danh so 3:
+        <span class="number-need-play-3 bold"></span>
+      </span>
+      <span class="taixiu-need-play"
+        >Tai Xiu can danh so 4:
+        <span class="number-need-play-4 bold"></span>
+      </span>
+      <span class="taixiu-need-play"
+        >Tai Xiu can danh so 5:
+        <span class="number-need-play-5 bold"></span>
       </span>
     </div>
 
@@ -110,6 +141,43 @@
     <div class="data">Danh sach nhung so tien da ra:
       <ul class="total-money"></ul>
     </div>
+
+    <div class="data">Danh sach tai xiu so 1:
+      <ul class="list-of-tx1"></ul>
+    </div>
+
+    <div class="data">Danh sach tai xiu da win so 1:
+      <ul class="num-correct-1"></ul>
+    </div>
+    <div class="data">Danh sach tai xiu so 2:
+      <ul class="list-of-tx2"></ul>
+    </div>
+
+    <div class="data">Danh sach tai xiu da win so 2:
+      <ul class="num-correct-2"></ul>
+    </div>
+    <div class="data">Danh sach tai xiu so 3:
+      <ul class="list-of-tx3"></ul>
+    </div>
+
+    <div class="data">Danh sach tai xiu da win so 3:
+      <ul class="num-correct-3"></ul>
+    </div>
+    <div class="data">Danh sach tai xiu so 4:
+      <ul class="list-of-tx4"></ul>
+    </div>
+
+    <div class="data">Danh sach tai xiu da win so 4:
+      <ul class="num-correct-4"></ul>
+    </div>
+    <div class="data">Danh sach tai xiu so 5:
+      <ul class="list-of-tx5"></ul>
+    </div>
+
+    <div class="data">Danh sach tai xiu da win so 5:
+      <ul class="num-correct-5"></ul>
+    </div>
+
   </body>
   <script src="./main.js"></script>
 </html>

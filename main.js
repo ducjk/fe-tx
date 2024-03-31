@@ -26,6 +26,8 @@ const reverseNumberEl = document.querySelector(".reverse-number");
 
 const form2 = document.querySelector("#form-2");
 const listNumbered = document.querySelector(".list-number");
+const dataFromAPI = document.querySelector(".get-data");
+
 
 const listTagDataEl = document.querySelector(".list-tag-data");
 const listLienTiepEl = document.querySelector(".list-number-lien-tiep");
@@ -33,7 +35,39 @@ const lienTiepEl = document.querySelector(".number-lien-tiep");
 
 const listSameNumber = document.querySelector(".list-same-data");
 
+const listOfTX1 = document.querySelector('.list-of-tx1')
+const numCorrect1 = document.querySelector('.num-correct-1')
+const numberNeedPlay1 = document.querySelector('.number-need-play-1')
+
+const listOfTX2 = document.querySelector('.list-of-tx2')
+const numCorrect2 = document.querySelector('.num-correct-2')
+const numberNeedPlay2 = document.querySelector('.number-need-play-2')
+
+const listOfTX3 = document.querySelector('.list-of-tx3')
+const numCorrect3 = document.querySelector('.num-correct-3')
+const numberNeedPlay3 = document.querySelector('.number-need-play-3')
+
+const listOfTX4 = document.querySelector('.list-of-tx4')
+const numCorrect4 = document.querySelector('.num-correct-4')
+const numberNeedPlay4 = document.querySelector('.number-need-play-4')
+
+const listOfTX5 = document.querySelector('.list-of-tx5')
+const numCorrect5 = document.querySelector('.num-correct-5')
+const numberNeedPlay5 = document.querySelector('.number-need-play-5')
+
 let numberTime = 0;
+
+let numTemp1 = 0
+let numTemp2 = 0
+let numTemp3 = 0
+let numTemp4 = 0
+let numTemp5 = 0
+
+let totalMoneyNum1 = 0
+let totalMoneyNum2 = 0
+let totalMoneyNum3 = 0
+let totalMoneyNum4 = 0
+let totalMoneyNum5 = 0
 
 let numbers = [];
 let numbersNeedPlay = [];
@@ -72,10 +106,16 @@ let totalMoneyTag = 0;
 let totalSameTwoNumber = 0;
 let countSameTwoNumber = 1;
 let countSameNumber = 0;
+let tempTX1 = 0
+let tempTX2 = 0
+let tempTX3 = 0
+let tempTX4 = 0
+let tempTX5 = 0
 
 var allNumber = document.createElement("span");
 var twentyNumberLast = document.createElement("span");
 var thirdtyNumberLast = document.createElement("span");
+
 
 // base function
 
@@ -144,6 +184,23 @@ hiddenInput.addEventListener("click", () => {
   wrapTitle.classList.add("hidden");
 });
 
+let isGettting = false
+let idInterval
+
+dataFromAPI.addEventListener('click', () => {
+  if (isGettting){
+    clearInterval(idInterval)
+    dataFromAPI.textContent = 'Da dung nhan API'
+    isGettting = false
+  }else{
+    idInterval = setInterval(async() => {
+      callAPI()
+    }, 10000)
+    isGettting = true
+    dataFromAPI.textContent = 'Dang nhan API'
+  }
+})
+
 const mainFn = (num1, title = '') => {
   dataAnalysis.textContent = "";
   dataAnalysis20.textContent = "";
@@ -173,6 +230,8 @@ const mainFn = (num1, title = '') => {
       numberRepeat.textContent = largeOfNumberRepeat;
     }
   }
+
+  
 
   allNumber.textContent = allNumbers.slice(-10).join("|");
   twentyNumberLast.textContent = allNumbers.slice(-20, -10).join("|");
@@ -524,12 +583,520 @@ const mainFn = (num1, title = '') => {
   number.value = null;
 };
 
+const getListTaiXiu1 = (num) => {
+  if(listOfTX1.lastChild != null){
+    if (num < 5){
+      if (tempTX1 == 0){ // gia tri truoc la xiu
+        var spanItem = document.createElement('span')
+        spanItem.textContent = 'X'
+        listOfTX1.lastChild.appendChild(spanItem)
+      }
+      else{
+        var itemTX= document.createElement("li");
+        var spanItem = document.createElement('span')
+        spanItem.textContent = 'X'
+        itemTX.classList.add('blue')
+        itemTX.appendChild(spanItem);
+        listOfTX1.appendChild(itemTX);
+        tempTX1 = 0 // gan tri la xiu
+      }
+    }else{
+      if (tempTX1 == 1){ // gia tri truoc la tai
+        var spanItem = document.createElement('span')
+        spanItem.textContent = 'T'
+        listOfTX1.lastChild.appendChild(spanItem)
+      }
+      else{
+        var itemTX= document.createElement("li");
+        var spanItem = document.createElement('span')
+        spanItem.textContent = 'T'
+        itemTX.appendChild(spanItem);
+        itemTX.classList.add('red')
+        listOfTX1.appendChild(itemTX);
+        tempTX1 = 1
+      }
+    }
+  }else{
+    var itemTX= document.createElement("li");
+    var spanItem = document.createElement('span')
+    if (num >= 5){
+      spanItem.textContent = 'T'
+      itemTX.classList.add('red')
+      tempTX1 = 1
+    }else{
+      spanItem.textContent = 'X'
+      itemTX.classList.add('blue')
+      tempTX1 = 0
+    }
+    itemTX.appendChild(spanItem);
+    listOfTX1.appendChild(itemTX);
+  }
+
+  if (listOfTX1.lastChild){
+
+    if (listOfTX1.lastChild.childElementCount == 2){
+        numTemp1 = numTemp1 + 1
+      
+        let tempNum = 0
+        if (numTemp1 == 4){
+          tempNum = 1
+        }else if (numTemp1 == 5){
+          tempNum = 3
+        }else if (numTemp1 == 6){
+          tempNum = 8
+        }
+        else if (numTemp1 == 7){
+          tempNum = 16
+        }
+
+        if (numTemp1 <= 7 && numTemp1 >= 4) {
+          numberNeedPlay1.textContent = `${listOfTX1.lastChild.lastChild.textContent} x ${tempNum}`
+        }else if (numTemp1 == 8){
+          totalMoneyNum1 = totalMoneyNum1 - 28
+          var itemMoney = document.createElement("li");
+          itemMoney.classList.add("red");
+          itemMoney.textContent = `Thua: ${totalMoneyNum1}`;
+          numCorrect1.appendChild(itemMoney);
+        }
+    }else if (listOfTX1.lastChild.childElementCount == 3){
+      if (numTemp1 <= 3 || numTemp1 > 7){
+        numTemp1 = 0
+      }else{
+        if (numTemp1 == 4){
+          totalMoneyNum1 = totalMoneyNum1 + 1
+        }else if (numTemp1 == 5){
+          totalMoneyNum1 = totalMoneyNum1 + 2
+
+        } else if (numTemp1 == 6){
+          totalMoneyNum1 = totalMoneyNum1 + 4
+        }else if (numTemp1 == 7){
+          totalMoneyNum1 = totalMoneyNum1 + 4
+        }
+        numTemp1 = 0
+          var itemMoney = document.createElement("li");
+          itemMoney.classList.add("green");
+          itemMoney.textContent = `Thang: ${totalMoneyNum1}`;
+          numCorrect1.appendChild(itemMoney);
+        
+      }
+
+    }
+    
+  }
+}
+
+const getListTaiXiu2 = (num) => {
+  if(listOfTX2.lastChild != null){
+    if (num < 5){
+      if (tempTX2 == 0){ // gia tri truoc la xiu
+        var spanItem = document.createElement('span')
+        spanItem.textContent = 'X'
+        listOfTX2.lastChild.appendChild(spanItem)
+      }
+      else{
+        var itemTX= document.createElement("li");
+        var spanItem = document.createElement('span')
+        spanItem.textContent = 'X'
+        itemTX.classList.add('blue')
+        itemTX.appendChild(spanItem);
+        listOfTX2.appendChild(itemTX);
+        tempTX2 = 0 // gan tri la xiu
+      }
+    }else{
+      if (tempTX2 == 1){ // gia tri truoc la tai
+        var spanItem = document.createElement('span')
+        spanItem.textContent = 'T'
+        listOfTX2.lastChild.appendChild(spanItem)
+      }
+      else{
+        var itemTX= document.createElement("li");
+        var spanItem = document.createElement('span')
+        spanItem.textContent = 'T'
+        itemTX.appendChild(spanItem);
+        itemTX.classList.add('red')
+        listOfTX2.appendChild(itemTX);
+        tempTX2 = 1
+      }
+    }
+  }else{
+    var itemTX= document.createElement("li");
+    var spanItem = document.createElement('span')
+    if (num >= 5){
+      spanItem.textContent = 'T'
+      itemTX.classList.add('red')
+      tempTX2 = 1
+    }else{
+      spanItem.textContent = 'X'
+      itemTX.classList.add('blue')
+      tempTX2 = 0
+    }
+    itemTX.appendChild(spanItem);
+    listOfTX2.appendChild(itemTX);
+  }
+
+  if (listOfTX2.lastChild){
+
+    if (listOfTX2.lastChild.childElementCount == 2){
+        numTemp2++
+        let tempNum = 0
+        if (numTemp2 == 4){
+          tempNum = 1
+        }else if (numTemp2 == 5){
+          tempNum = 3
+        }else if (numTemp2 == 6){
+          tempNum = 8
+        }else if (numTemp2 == 7){
+          tempNum = 16
+        }
+
+        if (numTemp2 <= 7 && numTemp2 >= 4) {
+          numberNeedPlay2.textContent = `${listOfTX2.lastChild.lastChild.textContent} x ${tempNum}`
+        }else if (numTemp2 == 8){
+          totalMoneyNum2 = totalMoneyNum2 - 28
+          var itemMoney = document.createElement("li");
+          itemMoney.classList.add("red");
+          itemMoney.textContent = `Thua: ${totalMoneyNum2}`;
+          numCorrect2.appendChild(itemMoney);
+        }
+    }else if (listOfTX2.lastChild.childElementCount == 3){
+      if (numTemp2 <= 3 || numTemp2 > 7){
+        numTemp2 = 0
+      }else{
+        if (numTemp2 == 4){
+          totalMoneyNum2 = totalMoneyNum2 + 1
+        }else if (numTemp2 == 5){
+          totalMoneyNum2 = totalMoneyNum2 + 2
+
+        } else if (numTemp2 == 6){
+          totalMoneyNum2 = totalMoneyNum2 + 4
+        }else if (numTemp2 == 7){
+          totalMoneyNum2 = totalMoneyNum2 + 4
+        }
+        numTemp2 = 0
+          var itemMoney = document.createElement("li");
+          itemMoney.classList.add("green");
+          itemMoney.textContent = `Thang: ${totalMoneyNum2}`;
+          numCorrect2.appendChild(itemMoney);
+        
+      }
+
+    }
+    
+  }
+}
+
+const getListTaiXiu3 = (num) => {
+  if(listOfTX3.lastChild != null){
+    if (num < 5){
+      if (tempTX3 == 0){ // gia tri truoc la xiu
+        var spanItem = document.createElement('span')
+        spanItem.textContent = 'X'
+        listOfTX3.lastChild.appendChild(spanItem)
+      }
+      else{
+        var itemTX= document.createElement("li");
+        var spanItem = document.createElement('span')
+        spanItem.textContent = 'X'
+        itemTX.classList.add('blue')
+        itemTX.appendChild(spanItem);
+        listOfTX3.appendChild(itemTX);
+        tempTX3 = 0 // gan tri la xiu
+      }
+    }else{
+      if (tempTX3 == 1){ // gia tri truoc la tai
+        var spanItem = document.createElement('span')
+        spanItem.textContent = 'T'
+        listOfTX3.lastChild.appendChild(spanItem)
+      }
+      else{
+        var itemTX= document.createElement("li");
+        var spanItem = document.createElement('span')
+        spanItem.textContent = 'T'
+        itemTX.appendChild(spanItem);
+        itemTX.classList.add('red')
+        listOfTX3.appendChild(itemTX);
+        tempTX3 = 1
+      }
+    }
+  }else{
+    var itemTX= document.createElement("li");
+    var spanItem = document.createElement('span')
+    if (num >= 5){
+      spanItem.textContent = 'T'
+      itemTX.classList.add('red')
+      tempTX3 = 1
+    }else{
+      spanItem.textContent = 'X'
+      itemTX.classList.add('blue')
+      tempTX3 = 0
+    }
+    itemTX.appendChild(spanItem);
+    listOfTX3.appendChild(itemTX);
+  }
+
+  if (listOfTX3.lastChild){
+
+    if (listOfTX3.lastChild.childElementCount == 2){
+        numTemp3++
+        let tempNum = 0
+        if (numTemp3 == 4){
+          tempNum = 1
+        }else if (numTemp3 == 5){
+          tempNum = 3
+        }else if (numTemp3 == 6){
+          tempNum = 8
+        }else if (numTemp3 == 7){
+          tempNum = 16
+        }
+
+        if (numTemp3 <= 7 && numTemp3 >= 4) {
+          numberNeedPlay3.textContent = `${listOfTX3.lastChild.lastChild.textContent} x ${tempNum}`
+        }else if (numTemp3 == 8){
+          totalMoneyNum3 = totalMoneyNum3 - 28
+          var itemMoney = document.createElement("li");
+          itemMoney.classList.add("red");
+          itemMoney.textContent = `Thua: ${totalMoneyNum3}`;
+          numCorrect3.appendChild(itemMoney);
+        }
+    }else if (listOfTX3.lastChild.childElementCount == 3){
+      if (numTemp3 <= 3 || numTemp3 > 7){
+        numTemp3 = 0
+      }else{
+        if (numTemp3 == 4){
+          totalMoneyNum3 = totalMoneyNum3 + 1
+        }else if (numTemp3 == 5){
+          totalMoneyNum3 = totalMoneyNum3 + 2
+
+        } else if (numTemp3 == 6){
+          totalMoneyNum3 = totalMoneyNum3 + 4
+        }else if (numTemp3 == 7){
+          totalMoneyNum3 = totalMoneyNum3 + 4
+        }
+        numTemp3 = 0
+          var itemMoney = document.createElement("li");
+          itemMoney.classList.add("green");
+          itemMoney.textContent = `Thang: ${totalMoneyNum3}`;
+          numCorrect3.appendChild(itemMoney);
+        
+      }
+
+    }
+    
+  }
+}
+
+const getListTaiXiu4 = (num) => {
+  if(listOfTX4.lastChild != null){
+    if (num < 5){
+      if (tempTX4 == 0){ // gia tri truoc la xiu
+        var spanItem = document.createElement('span')
+        spanItem.textContent = 'X'
+        listOfTX4.lastChild.appendChild(spanItem)
+      }
+      else{
+        var itemTX= document.createElement("li");
+        var spanItem = document.createElement('span')
+        spanItem.textContent = 'X'
+        itemTX.classList.add('blue')
+        itemTX.appendChild(spanItem);
+        listOfTX4.appendChild(itemTX);
+        tempTX4 = 0 // gan tri la xiu
+      }
+    }else{
+      if (tempTX4 == 1){ // gia tri truoc la tai
+        var spanItem = document.createElement('span')
+        spanItem.textContent = 'T'
+        listOfTX4.lastChild.appendChild(spanItem)
+      }
+      else{
+        var itemTX= document.createElement("li");
+        var spanItem = document.createElement('span')
+        spanItem.textContent = 'T'
+        itemTX.appendChild(spanItem);
+        itemTX.classList.add('red')
+        listOfTX4.appendChild(itemTX);
+        tempTX4 = 1
+      }
+    }
+  }else{
+    var itemTX= document.createElement("li");
+    var spanItem = document.createElement('span')
+    if (num >= 5){
+      spanItem.textContent = 'T'
+      itemTX.classList.add('red')
+      tempTX4 = 1
+    }else{
+      spanItem.textContent = 'X'
+      itemTX.classList.add('blue')
+      tempTX4 = 0
+    }
+    itemTX.appendChild(spanItem);
+    listOfTX4.appendChild(itemTX);
+  }
+
+  if (listOfTX4.lastChild){
+
+    if (listOfTX4.lastChild.childElementCount == 2){
+        numTemp4++
+      
+        let tempNum = 0
+        if (numTemp4 == 4){
+          tempNum = 1
+        }else if (numTemp4 == 5){
+          tempNum = 3
+        }else if (numTemp4 == 6){
+          tempNum = 8
+        }else if (numTemp4 == 7){
+          tempNum = 16
+        }
+
+        if (numTemp4 <= 7 && numTemp4 >= 4) {
+          numberNeedPlay4.textContent = `${listOfTX4.lastChild.lastChild.textContent} x ${tempNum}`
+        }else if (numTemp4 == 8){
+          totalMoneyNum4 = totalMoneyNum4 - 28
+          var itemMoney = document.createElement("li");
+          itemMoney.classList.add("red");
+          itemMoney.textContent = `Thua: ${totalMoneyNum4}`;
+          numCorrect4.appendChild(itemMoney);
+        }
+    }else if (listOfTX4.lastChild.childElementCount == 3){
+      if (numTemp4 <= 3 || numTemp4 > 7){
+        numTemp4 = 0
+      }else{
+        if (numTemp4 == 4){
+          totalMoneyNum4 = totalMoneyNum4 + 1
+        }else if (numTemp4 == 5){
+          totalMoneyNum4 = totalMoneyNum4 + 2
+
+        } else if (numTemp4 == 6){
+          totalMoneyNum4 = totalMoneyNum4 + 4
+        }else if (numTemp4 == 7){
+          totalMoneyNum4 = totalMoneyNum4 + 4
+        }
+        numTemp4 = 0
+          var itemMoney = document.createElement("li");
+          itemMoney.classList.add("green");
+          itemMoney.textContent = `Thang: ${totalMoneyNum4}`;
+          numCorrect4.appendChild(itemMoney);
+        
+      }
+
+    }
+    
+  }
+}
+
+
+const getListTaiXiu5 = (num) => {
+  if(listOfTX5.lastChild != null){
+    if (num < 5){
+      if (tempTX5 == 0){ // gia tri truoc la xiu
+        var spanItem = document.createElement('span')
+        spanItem.textContent = 'X'
+        listOfTX5.lastChild.appendChild(spanItem)
+      }
+      else{
+        var itemTX= document.createElement("li");
+        var spanItem = document.createElement('span')
+        spanItem.textContent = 'X'
+        itemTX.classList.add('blue')
+        itemTX.appendChild(spanItem);
+        listOfTX5.appendChild(itemTX);
+        tempTX5 = 0 // gan tri la xiu
+      }
+    }else{
+      if (tempTX5 == 1){ // gia tri truoc la tai
+        var spanItem = document.createElement('span')
+        spanItem.textContent = 'T'
+        listOfTX5.lastChild.appendChild(spanItem)
+      }
+      else{
+        var itemTX= document.createElement("li");
+        var spanItem = document.createElement('span')
+        spanItem.textContent = 'T'
+        itemTX.appendChild(spanItem);
+        itemTX.classList.add('red')
+        listOfTX5.appendChild(itemTX);
+        tempTX5 = 1
+      }
+    }
+  }else{
+    var itemTX= document.createElement("li");
+    var spanItem = document.createElement('span')
+    if (num >= 5){
+      spanItem.textContent = 'T'
+      itemTX.classList.add('red')
+      tempTX5 = 1
+    }else{
+      spanItem.textContent = 'X'
+      itemTX.classList.add('blue')
+      tempTX5 = 0
+    }
+    itemTX.appendChild(spanItem);
+    listOfTX5.appendChild(itemTX);
+  }
+
+  if (listOfTX5.lastChild){
+
+    if (listOfTX5.lastChild.childElementCount == 2){
+        numTemp5++
+      
+        let tempNum = 0
+        if (numTemp5 == 4){
+          tempNum = 1
+        }else if (numTemp5 == 5){
+          tempNum = 3
+        }else if (numTemp5 == 6){
+          tempNum = 8
+        }else if (numTemp5 == 7){
+          tempNum = 16
+        }
+
+        if (numTemp5 <= 7 && numTemp5 >= 4) {
+          numberNeedPlay5.textContent = `${listOfTX5.lastChild.lastChild.textContent} x ${tempNum}`
+        }else if (numTemp5 == 8){
+          totalMoneyNum5 = totalMoneyNum5 - 28
+          var itemMoney = document.createElement("li");
+          itemMoney.classList.add("red");
+          itemMoney.textContent = `Thua: ${totalMoneyNum5}`;
+          numCorrect5.appendChild(itemMoney);
+        }
+    }else if (listOfTX5.lastChild.childElementCount == 3){
+      if (numTemp5 <= 3 || numTemp5 > 7){
+        numTemp5 = 0
+      }else{
+        if (numTemp5 == 4){
+          totalMoneyNum5 = totalMoneyNum5 + 1
+        }else if (numTemp5 == 5){
+          totalMoneyNum5 = totalMoneyNum5 + 2
+
+        } else if (numTemp5 == 6){
+          totalMoneyNum5 = totalMoneyNum5 + 4
+        }else if (numTemp5 == 7){
+          totalMoneyNum5 = totalMoneyNum5 + 4
+        }
+        numTemp5 = 0
+          var itemMoney = document.createElement("li");
+          itemMoney.classList.add("green");
+          itemMoney.textContent = `Thang: ${totalMoneyNum5}`;
+          numCorrect5.appendChild(itemMoney);
+        
+      }
+
+    }
+    
+  }
+}
+
+
+
 form.onsubmit = (e) => {
   e.preventDefault();
 
   if (typeof number.value != "undefined" && number.value.length > 0) {
     console.log(typeof number.value);
     mainFn(number.value);
+    getListTaiXiu(number.value)
   }
 };
 
@@ -539,6 +1106,8 @@ form2.onsubmit = (e) => {
   const numberedArray = listNumbered.value.split(" ");
   numberedArray.forEach((num1) => {
     mainFn(num1);
+    getListTaiXiu(num1)
+
   });
 };
 
@@ -560,7 +1129,19 @@ const callAPI = () => {
     .then(data => {
       if (prevTitle != data[0].title){
         prevTitle = data[0].title
-        mainFn(parseInt(data[0].number.slice(-2)).toString(), data[0].title)
+        let num = parseInt(data[0].number.slice(-2)).toString()
+        let num1 = data[0].number.split('')[0]
+        let num2 = data[0].number.split('')[1]
+        let num3 = data[0].number.split('')[2]
+        let num4 = data[0].number.split('')[3]
+        let num5 = data[0].number.split('')[4]
+        mainFn(num, data[0].title)
+        getListTaiXiu1(num1)
+        getListTaiXiu2(num2)
+        getListTaiXiu3(num3)
+        getListTaiXiu4(num4)
+        getListTaiXiu5(num5)
+        number.value = num
       }
     })
     .catch(error => {
@@ -569,7 +1150,3 @@ const callAPI = () => {
     });
 }
 
-
-setInterval(async() => {
-  callAPI()
-}, 10000)
