@@ -75,6 +75,8 @@ let listOfIndexNumberCorrect = [];
 let probalityNumber = [];
 let probalityOfANummbers = [];
 let allNumbers = [];
+let listOfNumberRepeat = []
+let listTimeNumerRepeat = []
 let temp1 = 0;
 let temp2 = 0;
 let numLienTiep = 0;
@@ -195,11 +197,13 @@ dataFromAPI.addEventListener('click', () => {
   }else{
     idInterval = setInterval(async() => {
       callAPI()
-    }, 10000)
+    }, 5000)
     isGettting = true
     dataFromAPI.textContent = 'Dang nhan API'
   }
 })
+
+const audio = new Audio('./sound/sound1.mp3');
 
 const mainFn = (num1, title = '') => {
   dataAnalysis.textContent = "";
@@ -221,6 +225,12 @@ const mainFn = (num1, title = '') => {
       numberOfRepeat++;
       numberRepeatNow.textContent = numberOfRepeat;
     } else {
+      listOfNumberRepeat.push(numberOfRepeat)
+      if (numberOfRepeat > 3) {
+        listTimeNumerRepeat.push(convertNumberToTime(numberTime))
+        console.log('da den gio danh: ', numberTime + 1)
+        audio.play();
+      }
       numberOfRepeat = 0;
       numberRepeatNow.textContent = numberOfRepeat;
     }
@@ -530,6 +540,7 @@ const mainFn = (num1, title = '') => {
     dataAnalysis30.appendChild(thirdtyNumberLast);
   }
 
+
   if (title == ''){
     numberTime = getNumberTitle(numberTime);
     titleNumber.textContent = numberTime;
@@ -579,7 +590,6 @@ const mainFn = (num1, title = '') => {
       return `<li>${ob.id} ${ob.time} ${ob.number}</li>`;
     })
     .join("");
-
   number.value = null;
 };
 
@@ -679,7 +689,10 @@ const getListTaiXiu1 = (num) => {
           numCorrect1.appendChild(itemMoney);
         
       }
+      numberNeedPlay1.textContent = ''
 
+    }else if (listOfTX1.lastChild.childElementCount == 1){
+      numberNeedPlay1.textContent = ''
     }
     
   }
@@ -779,7 +792,10 @@ const getListTaiXiu2 = (num) => {
           numCorrect2.appendChild(itemMoney);
         
       }
+      numberNeedPlay2.textContent = ''
 
+    }else if (listOfTX2.lastChild.childElementCount == 1){
+      numberNeedPlay2.textContent = ''
     }
     
   }
@@ -879,7 +895,10 @@ const getListTaiXiu3 = (num) => {
           numCorrect3.appendChild(itemMoney);
         
       }
+      numberNeedPlay3.textContent = ''
 
+    }else if (listOfTX3.lastChild.childElementCount == 1){
+      numberNeedPlay3.textContent = ''
     }
     
   }
@@ -980,7 +999,10 @@ const getListTaiXiu4 = (num) => {
           numCorrect4.appendChild(itemMoney);
         
       }
+      numberNeedPlay4.textContent = ''
 
+    }else if (listOfTX4.lastChild.childElementCount == 1){
+      numberNeedPlay4.textContent = ''
     }
     
   }
@@ -1082,7 +1104,10 @@ const getListTaiXiu5 = (num) => {
           numCorrect5.appendChild(itemMoney);
         
       }
+      numberNeedPlay5.textContent = ''
 
+    }else if (listOfTX5.lastChild.childElementCount == 1){
+      numberNeedPlay5.textContent = ''
     }
     
   }
@@ -1096,7 +1121,7 @@ form.onsubmit = (e) => {
   if (typeof number.value != "undefined" && number.value.length > 0) {
     console.log(typeof number.value);
     mainFn(number.value);
-    getListTaiXiu(number.value)
+    // getListTaiXiu(number.value)
   }
 };
 
@@ -1106,13 +1131,14 @@ form2.onsubmit = (e) => {
   const numberedArray = listNumbered.value.split(" ");
   numberedArray.forEach((num1) => {
     mainFn(num1);
-    getListTaiXiu(num1)
+    // getListTaiXiu(num1)
 
   });
 };
 
 
 let prevTitle = '0'
+let isChange = true
 
 const apiUrl = 'http://localhost:3002/api/data';
 const callAPI = () => {
@@ -1120,7 +1146,6 @@ const callAPI = () => {
     .then(response => {
       // Xử lý phản hồi từ API
       if (response.status != 200) {
-        console.log(response.status)
         throw new Error('Network response was not ok');
       }
       // Chuyển đổi phản hồi thành dữ liệu JSON
@@ -1142,7 +1167,9 @@ const callAPI = () => {
         getListTaiXiu4(num4)
         getListTaiXiu5(num5)
         number.value = num
+        console.log(data[0].title)
       }
+
     })
     .catch(error => {
       // Xử lý lỗi nếu có
