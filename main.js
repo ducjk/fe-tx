@@ -54,6 +54,7 @@ const numberNeedPlay4 = document.querySelector('.number-need-play-4')
 const listOfTX5 = document.querySelector('.list-of-tx5')
 const numCorrect5 = document.querySelector('.num-correct-5')
 const numberNeedPlay5 = document.querySelector('.number-need-play-5')
+const totalNumberRepeatEl = document.querySelector('.total-num-repeat')
 
 let numberTime = 0;
 
@@ -113,6 +114,7 @@ let tempTX2 = 0
 let tempTX3 = 0
 let tempTX4 = 0
 let tempTX5 = 0
+let totalNumberRepeat = 0
 
 var allNumber = document.createElement("span");
 var twentyNumberLast = document.createElement("span");
@@ -224,13 +226,39 @@ const mainFn = (num1, title = '') => {
     ) {
       numberOfRepeat++;
       numberRepeatNow.textContent = numberOfRepeat;
-    } else {
-      listOfNumberRepeat.push(numberOfRepeat)
-      if (numberOfRepeat > 3) {
-        listTimeNumerRepeat.push(convertNumberToTime(numberTime))
+      if (numberOfRepeat == 3) {
         console.log('da den gio danh: ', numberTime + 1)
         audio.play();
       }
+    } else {
+      listOfNumberRepeat.push(numberOfRepeat)
+      if (numberOfRepeat > 4) {
+        listTimeNumerRepeat.push(convertNumberToTime(numberTime))
+        console.log('Thua roi do: ', numberTime + 1)
+      }
+      if (numberOfRepeat < 5){
+        if (numberOfRepeat == 0){
+          totalNumberRepeat = totalNumberRepeat + 1
+        }else if(numberOfRepeat == 1){
+          totalNumberRepeat = totalNumberRepeat + 2
+        }else if(numberOfRepeat == 2){
+          totalNumberRepeat = totalNumberRepeat + 4
+        }else if(numberOfRepeat == 3 || numberOfRepeat == 4){
+          totalNumberRepeat = totalNumberRepeat + 8
+        }
+
+        var itemMoney = document.createElement("li");
+        itemMoney.classList.add("green");
+        itemMoney.textContent = `Thang: ${totalNumberRepeat}`;
+        totalNumberRepeatEl.appendChild(itemMoney);
+      }else{
+        totalNumberRepeat = totalNumberRepeat - 72
+        var itemMoney = document.createElement("li");
+        itemMoney.classList.add("red");
+        itemMoney.textContent = `Thua: ${totalNumberRepeat}`;
+        totalNumberRepeatEl.appendChild(itemMoney);
+      }
+      
       numberOfRepeat = 0;
       numberRepeatNow.textContent = numberOfRepeat;
     }
