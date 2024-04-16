@@ -56,6 +56,9 @@ const numCorrect5 = document.querySelector('.num-correct-5')
 const numberNeedPlay5 = document.querySelector('.number-need-play-5')
 const totalNumberRepeatEl = document.querySelector('.total-num-repeat')
 
+const totalNumNeedPlayEl = document.querySelector('.total-num-need-play-3')
+let totalNumNeedPlay = 0
+
 let numberTime = 0;
 
 let numTemp1 = 0
@@ -343,6 +346,70 @@ const mainFn = (num1, title = '') => {
       });
     }
 
+    // kiem tra nhung so trung voi so cua danh sach so can danh bang 3
+
+    {
+      if (numbersNeedPlay.length == 3){
+        console.log('da zo');
+        let arrayNeedPlays1 = []
+        let arrayNeedPlays2 = []
+        const number1 = numbersNeedPlay[0].toString().split('')
+        const number2 = numbersNeedPlay[1].toString().split('')
+        const number3 = numbersNeedPlay[2].toString().split('')
+
+        if (number1.length == 2){
+          arrayNeedPlays1.push(number1[0])
+          arrayNeedPlays2.push(number1[1])
+        }else if (number1.length == 1){
+          arrayNeedPlays1.push('0')
+          arrayNeedPlays2.push(number1[0])
+        }
+
+        if (number2.length == 2){
+          arrayNeedPlays1.push(number2[0])
+          arrayNeedPlays2.push(number2[1])
+        }else if (number2.length == 1){
+          arrayNeedPlays1.push('0')
+          arrayNeedPlays2.push(number2[0])
+        }
+
+        if (number3.length == 2){
+          arrayNeedPlays1.push(number3[0])
+          arrayNeedPlays2.push(number3[1])
+        }else if (number3.length == 1){
+          arrayNeedPlays1.push('0')
+          arrayNeedPlays2.push(number3[0])
+        }
+
+        const listNum = num1.toString().split('')
+        let tempNum1
+        let tempNum2
+        if (listNum.length == 1){
+          tempNum1 = 0
+          tempNum2 = listNum[0]
+        }else if(listNum.length == 2){
+          tempNum1 = listNum[0]
+          tempNum2 = listNum[1]
+        }
+
+
+        const isSussces1 = arrayNeedPlays1.find(num => num == tempNum1)
+        const isSussces2 = arrayNeedPlays2.find(num => num == tempNum2)
+        if (isSussces1 && isSussces2){
+            totalNumNeedPlay = totalNumNeedPlay + 90
+            var itemMoney = document.createElement("li");
+            itemMoney.classList.add("green");
+            itemMoney.textContent = `Thang: ${totalNumNeedPlay}`;
+            totalNumNeedPlayEl.appendChild(itemMoney);
+        }else{
+          totalNumNeedPlay = totalNumNeedPlay - 9
+          var itemMoney = document.createElement("li");
+            itemMoney.classList.add("red");
+            itemMoney.textContent = `Thua: ${totalNumNeedPlay}`;
+            totalNumNeedPlayEl.appendChild(itemMoney);
+        }
+      }
+    }
     // kiem tra nhung so trung voi ket qua da ra
     {
       const sameNumber = numbersNeedPlay.find((num) => {
