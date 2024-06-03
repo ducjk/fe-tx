@@ -1,4 +1,6 @@
+
 const number = document.querySelector(".number");
+
 const form = document.querySelector("#form-1");
 const listItem = document.querySelector(".list-item");
 const numberPlays = document.querySelector(".number-play");
@@ -59,6 +61,19 @@ const totalNumberRepeatEl = document.querySelector('.total-num-repeat')
 const totalNumNeedPlayEl = document.querySelector('.total-num-need-play-3')
 let totalNumNeedPlay = 0
 
+const totalNumNeedPlay4El = document.querySelector('.total-num-need-play-4')
+
+const moneyPreSentNumberEl = document.querySelector('.money-present-number')
+const moneyLargeNumberEl = document.querySelector('.money-large-number')
+const moneyWinlosNumberEl = document.querySelector('.money-winlose-number')
+
+const indexTempEl =  document.querySelector('.index-number-money')
+const indexLargeTempEl =  document.querySelector('.index-large-number-money')
+const listIndexNumberMoneyEl = document.querySelector('.list-index-number-money')
+
+
+let totalNumNeedPlay4 = 0
+
 let numberTime = 0;
 
 let numTemp1 = 0
@@ -72,6 +87,13 @@ let totalMoneyNum2 = 0
 let totalMoneyNum3 = 0
 let totalMoneyNum4 = 0
 let totalMoneyNum5 = 0
+
+let tempIndex = 1
+let tempLargeIndex = 1
+let listTempIndex = []
+let moneyPreSentNumber = 0
+let moneyLargeNumber = 0
+let moneyWinlosNumber = 0
 
 let numbers = [];
 let numbersNeedPlay = [];
@@ -118,6 +140,14 @@ let tempTX3 = 0
 let tempTX4 = 0
 let tempTX5 = 0
 let totalNumberRepeat = 0
+
+let listNumberDeDacBiet4 = []
+let listNumberDeDacBiet5 = []
+
+for (let i = 0; i < 10; i++){
+  listNumberDeDacBiet4[i] = 0
+  listNumberDeDacBiet5[i] = 0
+}
 
 var allNumber = document.createElement("span");
 var twentyNumberLast = document.createElement("span");
@@ -194,15 +224,42 @@ hiddenInput.addEventListener("click", () => {
 let isGettting = false
 let idInterval
 
+const worker  = new Worker('worker.js')
+
+
+let prevTitle = '0'
+
+const handleRenderData = (event) => {
+  const data = event.data.result;
+  if (prevTitle != data[0].title){
+    prevTitle = data[0].title
+    let num = parseInt(data[0].number.slice(-2)).toString()
+    let num1 = data[0].number.split('')[0]
+    let num2 = data[0].number.split('')[1]
+    let num3 = data[0].number.split('')[2]
+    let num4 = data[0].number.split('')[3]
+    let num5 = data[0].number.split('')[4]
+    mainFn(num, data[0].title)
+    getListTaiXiu1(num1)
+    getListTaiXiu2(num2)
+    getListTaiXiu3(num3)
+    getListTaiXiu4(num4)
+    getListTaiXiu5(num5)
+    number.value = num
+    console.log(data[0].title)
+  }
+}
+
 dataFromAPI.addEventListener('click', () => {
   if (isGettting){
-    clearInterval(idInterval)
-    dataFromAPI.textContent = 'Da dung nhan API'
+    worker.removeEventListener('message', handleRenderData)
     isGettting = false
+    dataFromAPI.textContent = 'Dung nhan API'
   }else{
-    idInterval = setInterval(async() => {
-      callAPI()
-    }, 5000)
+    worker.postMessage("message");
+
+    worker.addEventListener('message', handleRenderData);
+    
     isGettting = true
     dataFromAPI.textContent = 'Dang nhan API'
   }
@@ -229,24 +286,24 @@ const mainFn = (num1, title = '') => {
     ) {
       numberOfRepeat++;
       numberRepeatNow.textContent = numberOfRepeat;
-      if (numberOfRepeat == 3) {
+      if (numberOfRepeat == 5) {
         console.log('da den gio danh: ', numberTime + 1)
         audio.play();
       }
     } else {
       listOfNumberRepeat.push(numberOfRepeat)
-      if (numberOfRepeat > 4) {
+      if (numberOfRepeat > 8) {
         listTimeNumerRepeat.push(convertNumberToTime(numberTime))
         console.log('Thua roi do: ', numberTime + 1)
       }
-      if (numberOfRepeat < 5){
+      if (numberOfRepeat <= 8){
         if (numberOfRepeat == 0){
           totalNumberRepeat = totalNumberRepeat + 1
         }else if(numberOfRepeat == 1){
           totalNumberRepeat = totalNumberRepeat + 2
         }else if(numberOfRepeat == 2){
           totalNumberRepeat = totalNumberRepeat + 4
-        }else if(numberOfRepeat == 3 || numberOfRepeat == 4){
+        }else if(numberOfRepeat == 3 || numberOfRepeat == 4 || numberOfRepeat == 5 || numberOfRepeat == 6 || numberOfRepeat == 7 || numberOfRepeat == 8){
           totalNumberRepeat = totalNumberRepeat + 8
         }
 
@@ -254,12 +311,17 @@ const mainFn = (num1, title = '') => {
         itemMoney.classList.add("green");
         itemMoney.textContent = `Thang: ${totalNumberRepeat}`;
         totalNumberRepeatEl.appendChild(itemMoney);
+
+        itemMoney.scrollIntoView({ behavior: 'smooth', block: 'center' })
+
       }else{
-        totalNumberRepeat = totalNumberRepeat - 72
+        totalNumberRepeat = totalNumberRepeat - 1192
         var itemMoney = document.createElement("li");
         itemMoney.classList.add("red");
         itemMoney.textContent = `Thua: ${totalNumberRepeat}`;
         totalNumberRepeatEl.appendChild(itemMoney);
+
+        itemMoney.scrollIntoView({ behavior: 'smooth', block: 'center' })
       }
       
       numberOfRepeat = 0;
@@ -272,6 +334,83 @@ const mainFn = (num1, title = '') => {
     }
   }
 
+  // Kiem tra so gan nhat voi so lap lai tung so 4 5
+  // {
+  //   let num2 = +num1
+  //   if (num2 < 10){
+
+  //   }else{
+  //     let tempNum4 = allNumbers[allNumbers.length - 1].split('')[0]
+  //     let tempNum5 = allNumbers[allNumbers.length - 1].split('')[1]
+  //     let isGetNum4 = false
+  //     let isGetNum5 = false
+  //     let so4 = 0
+  //     let so5 = 0
+  //     if (allNumbers.length > 1){
+  //       for (let i = allNumbers.length - 2; i >= 0; i--){
+  //         if (allNumbers[i].split('')[0] == tempNum4 && isGetNum4 == false){
+  //           isGetNum4 = true
+  //           so4 = allNumbers.length - 2 - i
+  //         }
+  //         if (allNumbers[i].split('')[1] == tempNum5 && isGetNum5 == false){
+  //           isGetNum5 = true
+  //           so5 = allNumbers.length - 2 - i
+  //         }
+    
+  //         if (isGetNum4 == true && isGetNum5 == true){
+  //           console.log('so 4: ', so4)
+  //           console.log('so 5: ', so5)
+  //           break
+  //         }
+  //       }
+  
+  //     }
+  //   }
+
+
+  // }
+
+  {
+    let num2 = +num1
+    if (num2 < 10){
+      console.log('So 4: ', listNumberDeDacBiet4[0])
+      console.log('So 5: ', listNumberDeDacBiet5[num2])
+      listNumberDeDacBiet4[0] = 0
+      for (let i = 1; i < 10; i++){
+        listNumberDeDacBiet4[i]++
+      }
+      for (let i = 0; i < 10 && i != num2; i++){
+        if (i != num2){
+          listNumberDeDacBiet5[i]++
+        }else{
+          listNumberDeDacBiet5[i] = 0
+        }
+      }
+      console.log(listNumberDeDacBiet4)
+      console.log(listNumberDeDacBiet5)
+    }else{
+      let tempNum4 = +(allNumbers[allNumbers.length - 1].split('')[0])
+      let tempNum5 = +(allNumbers[allNumbers.length - 1].split('')[1])
+      console.log('So 4: ', listNumberDeDacBiet4[tempNum4])
+      console.log('So 5: ', listNumberDeDacBiet5[tempNum5])
+      for (let i = 0; i < 10; i++){
+        if (i != tempNum4){
+          listNumberDeDacBiet4[i]++
+        }else{
+          listNumberDeDacBiet4[i] = 0
+        }
+      }
+      for (let i = 0; i < 10; i++){
+        if (i != tempNum5){
+          listNumberDeDacBiet5[i]++
+        }else{
+          listNumberDeDacBiet5[i] = 0
+        }
+      }
+      console.log(listNumberDeDacBiet4)
+      console.log(listNumberDeDacBiet5)
+    }
+  }
   
 
   allNumber.textContent = allNumbers.slice(-10).join("|");
@@ -284,6 +423,8 @@ const mainFn = (num1, title = '') => {
     listItem.textContent = "";
     numberPlays.textContent = "";
     let tempNum = +num1;
+
+    
 
     // kiem tra nhung so nguoc voi ket qua da ra
     if (numbers[preventNumber].length >= 30) {
@@ -350,7 +491,6 @@ const mainFn = (num1, title = '') => {
 
     {
       if (numbersNeedPlay.length == 3){
-        console.log('da zo');
         let arrayNeedPlays1 = []
         let arrayNeedPlays2 = []
         const number1 = numbersNeedPlay[0].toString().split('')
@@ -410,12 +550,109 @@ const mainFn = (num1, title = '') => {
         }
       }
     }
+
+
+    {
+      if (numbersNeedPlay.length == 4){
+        let arrayNeedPlays1 = []
+        let arrayNeedPlays2 = []
+        const number1 = numbersNeedPlay[0].toString().split('')
+        const number2 = numbersNeedPlay[1].toString().split('')
+        const number3 = numbersNeedPlay[2].toString().split('')
+        const number4 = numbersNeedPlay[3].toString().split('')
+
+        if (number1.length == 2){
+          arrayNeedPlays1.push(number1[0])
+          arrayNeedPlays2.push(number1[1])
+        }else if (number1.length == 1){
+          arrayNeedPlays1.push('0')
+          arrayNeedPlays2.push(number1[0])
+        }
+
+        if (number2.length == 2){
+          arrayNeedPlays1.push(number2[0])
+          arrayNeedPlays2.push(number2[1])
+        }else if (number2.length == 1){
+          arrayNeedPlays1.push('0')
+          arrayNeedPlays2.push(number2[0])
+        }
+
+        if (number3.length == 2){
+          arrayNeedPlays1.push(number3[0])
+          arrayNeedPlays2.push(number3[1])
+        }else if (number3.length == 1){
+          arrayNeedPlays1.push('0')
+          arrayNeedPlays2.push(number3[0])
+        }
+
+        if (number4.length == 2){
+          arrayNeedPlays1.push(number4[0])
+          arrayNeedPlays2.push(number4[1])
+        }else if (number4.length == 1){
+          arrayNeedPlays1.push('0')
+          arrayNeedPlays2.push(number4[0])
+        }
+
+        const listNum = num1.toString().split('')
+        let tempNum1
+        let tempNum2
+        if (listNum.length == 1){
+          tempNum1 = 0
+          tempNum2 = listNum[0]
+        }else if(listNum.length == 2){
+          tempNum1 = listNum[0]
+          tempNum2 = listNum[1]
+        }
+
+
+        const isSussces1 = arrayNeedPlays1.find(num => num == tempNum1)
+        const isSussces2 = arrayNeedPlays2.find(num => num == tempNum2)
+        if (isSussces1 && isSussces2){
+            totalNumNeedPlay4 = totalNumNeedPlay4 + 83
+            var itemMoney = document.createElement("li");
+            itemMoney.classList.add("green");
+            itemMoney.textContent = `Thang: ${totalNumNeedPlay4}`;
+            totalNumNeedPlay4El.appendChild(itemMoney);
+        }else{
+          totalNumNeedPlay4 = totalNumNeedPlay4 - 16
+          var itemMoney = document.createElement("li");
+            itemMoney.classList.add("red");
+            itemMoney.textContent = `Thua: ${totalNumNeedPlay4}`;
+            totalNumNeedPlay4El.appendChild(itemMoney);
+        }
+      }
+    }
+
     // kiem tra nhung so trung voi ket qua da ra
     {
       const sameNumber = numbersNeedPlay.find((num) => {
         return num == tempNum;
       });
       if (sameNumber) {
+        if (moneyLargeNumber < moneyPreSentNumber){
+          moneyLargeNumber = moneyPreSentNumber
+          moneyLargeNumberEl.textContent = moneyLargeNumber
+        }
+        
+        if (tempLargeIndex < tempIndex){
+          tempLargeIndex = tempIndex
+          indexLargeTempEl.textContent = tempLargeIndex
+        }
+
+
+        listTempIndex.push(tempIndex)
+        console.log('list Temp Index: ', listTempIndex)
+
+        listIndexNumberMoneyEl.textContent = listTempIndex.join(' | ')
+
+        moneyWinlosNumber = moneyWinlosNumber + (99 * tempIndex) - (numbersNeedPlay.length * tempIndex)
+        moneyPreSentNumber = 0
+        tempIndex = 1
+        indexTempEl.textContent = tempIndex
+        moneyPreSentNumberEl.textContent = moneyPreSentNumber
+        moneyWinlosNumberEl.textContent = moneyWinlosNumber
+        
+
         listOfSameNumber.push({
           id: numberTime,
           time: convertNumberToTime(numberTime),
@@ -430,6 +667,18 @@ const mainFn = (num1, title = '') => {
             tam++;
           }
         }
+      }else{
+        if (tempIndex*80 < moneyPreSentNumber){
+          tempIndex = tempIndex + 1
+          indexTempEl.textContent = tempIndex
+        }
+
+        moneyPreSentNumber = moneyPreSentNumber + (numbersNeedPlay.length * tempIndex)
+        moneyWinlosNumber = moneyWinlosNumber - (numbersNeedPlay.length * tempIndex)
+
+        moneyWinlosNumberEl.textContent = moneyWinlosNumber
+        moneyPreSentNumberEl.textContent = moneyPreSentNumber
+
       }
 
       const reverseNumber = numbersNeedPlay.find((num) => {
@@ -1230,45 +1479,4 @@ form2.onsubmit = (e) => {
 
   });
 };
-
-
-let prevTitle = '0'
-let isChange = true
-
-const apiUrl = 'http://localhost:3002/api/data';
-const callAPI = () => {
-  fetch(apiUrl)
-    .then(response => {
-      // Xử lý phản hồi từ API
-      if (response.status != 200) {
-        throw new Error('Network response was not ok');
-      }
-      // Chuyển đổi phản hồi thành dữ liệu JSON
-      return response.json();
-    })
-    .then(data => {
-      if (prevTitle != data[0].title){
-        prevTitle = data[0].title
-        let num = parseInt(data[0].number.slice(-2)).toString()
-        let num1 = data[0].number.split('')[0]
-        let num2 = data[0].number.split('')[1]
-        let num3 = data[0].number.split('')[2]
-        let num4 = data[0].number.split('')[3]
-        let num5 = data[0].number.split('')[4]
-        mainFn(num, data[0].title)
-        getListTaiXiu1(num1)
-        getListTaiXiu2(num2)
-        getListTaiXiu3(num3)
-        getListTaiXiu4(num4)
-        getListTaiXiu5(num5)
-        number.value = num
-        console.log(data[0].title)
-      }
-
-    })
-    .catch(error => {
-      // Xử lý lỗi nếu có
-      console.error('There was a problem with the fetch operation:', error);
-    });
-}
 

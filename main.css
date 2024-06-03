@@ -272,3 +272,10 @@
   line-height: 32px;
   margin: 6px 10px;
 }
+
+.list-reverse {
+  display: flex;
+  flex-direction: column-reverse;
+  max-height: 50vh;
+  overflow: auto;
+}
