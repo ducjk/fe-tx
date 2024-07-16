@@ -204,7 +204,7 @@ const getNumberTitle = (num) => {
   tempNum = num % 10000;
   if (tempNum >= 1920) {
     const date = new Date();
-    num = `${date.getFullYear()}${date.getMonth() + 1}${date.getDate()}0001`;
+    num = `${date.getFullYear()}${(date.getMonth() + 1) < 10 ? `0${date.getMonth() + 1}`: `${date.getMonth() + 1}`}${(date.getDate()) < 10 ? `0${date.getDate()}`: `${date.getDate()}`}0001`;
     // num = +num
     return +num;
   } else return num + 1;
@@ -296,15 +296,22 @@ const mainFn = (num1, title = '') => {
         listTimeNumerRepeat.push(convertNumberToTime(numberTime))
         console.log('Thua roi do: ', numberTime + 1)
       }
-      if (numberOfRepeat <= 8){
+      if (numberOfRepeat <= 6){
         if (numberOfRepeat == 0){
+          // totalNumberRepeat = totalNumberRepeat + 1
+          // //x1
+        }else if (numberOfRepeat == 1){
           totalNumberRepeat = totalNumberRepeat + 1
-        }else if(numberOfRepeat == 1){
-          totalNumberRepeat = totalNumberRepeat + 2
+          //x1
         }else if(numberOfRepeat == 2){
+          totalNumberRepeat = totalNumberRepeat + 2
+          //x3
+        }else if(numberOfRepeat == 3){
           totalNumberRepeat = totalNumberRepeat + 4
-        }else if(numberOfRepeat == 3 || numberOfRepeat == 4 || numberOfRepeat == 5 || numberOfRepeat == 6 || numberOfRepeat == 7 || numberOfRepeat == 8){
+          //x8
+        }else if(numberOfRepeat == 4 || numberOfRepeat == 5 || numberOfRepeat == 6){
           totalNumberRepeat = totalNumberRepeat + 8
+          //x20 x40 x80 x160
         }
 
         var itemMoney = document.createElement("li");
@@ -315,7 +322,7 @@ const mainFn = (num1, title = '') => {
         itemMoney.scrollIntoView({ behavior: 'smooth', block: 'center' })
 
       }else{
-        totalNumberRepeat = totalNumberRepeat - 1192
+        totalNumberRepeat = totalNumberRepeat - 152
         var itemMoney = document.createElement("li");
         itemMoney.classList.add("red");
         itemMoney.textContent = `Thua: ${totalNumberRepeat}`;
@@ -629,28 +636,7 @@ const mainFn = (num1, title = '') => {
         return num == tempNum;
       });
       if (sameNumber) {
-        if (moneyLargeNumber < moneyPreSentNumber){
-          moneyLargeNumber = moneyPreSentNumber
-          moneyLargeNumberEl.textContent = moneyLargeNumber
-        }
         
-        if (tempLargeIndex < tempIndex){
-          tempLargeIndex = tempIndex
-          indexLargeTempEl.textContent = tempLargeIndex
-        }
-
-
-        listTempIndex.push(tempIndex)
-        console.log('list Temp Index: ', listTempIndex)
-
-        listIndexNumberMoneyEl.textContent = listTempIndex.join(' | ')
-
-        moneyWinlosNumber = moneyWinlosNumber + (99 * tempIndex) - (numbersNeedPlay.length * tempIndex)
-        moneyPreSentNumber = 0
-        tempIndex = 1
-        indexTempEl.textContent = tempIndex
-        moneyPreSentNumberEl.textContent = moneyPreSentNumber
-        moneyWinlosNumberEl.textContent = moneyWinlosNumber
         
 
         listOfSameNumber.push({
@@ -668,16 +654,7 @@ const mainFn = (num1, title = '') => {
           }
         }
       }else{
-        if (tempIndex*80 < moneyPreSentNumber){
-          tempIndex = tempIndex + 1
-          indexTempEl.textContent = tempIndex
-        }
-
-        moneyPreSentNumber = moneyPreSentNumber + (numbersNeedPlay.length * tempIndex)
-        moneyWinlosNumber = moneyWinlosNumber - (numbersNeedPlay.length * tempIndex)
-
-        moneyWinlosNumberEl.textContent = moneyWinlosNumber
-        moneyPreSentNumberEl.textContent = moneyPreSentNumber
+        
 
       }
 
@@ -685,11 +662,48 @@ const mainFn = (num1, title = '') => {
         return num.toString().split("").reverse().join("") == tempNum;
       });
       if (reverseNumber) {
+
+        if (moneyLargeNumber < moneyPreSentNumber){
+          moneyLargeNumber = moneyPreSentNumber
+          moneyLargeNumberEl.textContent = moneyLargeNumber
+        }
+        
+        if (tempLargeIndex < tempIndex){
+          tempLargeIndex = tempIndex
+          indexLargeTempEl.textContent = tempLargeIndex
+        }
+        
+        listTempIndex.push(tempIndex)
+        console.log('list Temp Index: ', listTempIndex)
+
+        listIndexNumberMoneyEl.textContent = listTempIndex.join(' | ')
+
+        if (tempIndex < 4) moneyWinlosNumber = moneyWinlosNumber + (99 * tempIndex) - (numbersNeedPlay.length * tempIndex)
+        moneyPreSentNumber = 0
+        tempIndex = 1
+        indexTempEl.textContent = tempIndex
+        moneyPreSentNumberEl.textContent = moneyPreSentNumber
+        moneyWinlosNumberEl.textContent = moneyWinlosNumber
+
         listOfReverseNumber.push({
           id: numberTime,
           time: convertNumberToTime(numberTime),
           number: num1,
         });
+
+      }else{
+        if (tempIndex < 4){
+          if (tempIndex*70 < moneyPreSentNumber){
+            tempIndex = tempIndex + 1
+            indexTempEl.textContent = tempIndex
+          }
+  
+          moneyPreSentNumber = moneyPreSentNumber + (numbersNeedPlay.length * tempIndex)
+          moneyWinlosNumber = moneyWinlosNumber - (numbersNeedPlay.length * tempIndex)
+  
+          moneyWinlosNumberEl.textContent = moneyWinlosNumber
+          moneyPreSentNumberEl.textContent = moneyPreSentNumber
+        }
       }
 
       const lessOneNumber = numbersNeedPlay.find((num) => {
@@ -1463,9 +1477,15 @@ form.onsubmit = (e) => {
   e.preventDefault();
 
   if (typeof number.value != "undefined" && number.value.length > 0) {
-    console.log(typeof number.value);
+    if (number.value.length == 1){
+      getListTaiXiu5(parseInt(number.value))
+    }else{
+      let listNumber45 = number.value.split('')
+      getListTaiXiu4(parseInt(listNumber45[0]))
+      getListTaiXiu5(parseInt(listNumber45[1]))
+    }
+
     mainFn(number.value);
-    // getListTaiXiu(number.value)
   }
 };
 
@@ -1474,8 +1494,15 @@ form2.onsubmit = (e) => {
 
   const numberedArray = listNumbered.value.split(" ");
   numberedArray.forEach((num1) => {
+    if (num1.length == 1){
+      getListTaiXiu5(parseInt(num1))
+    }else{
+      let listNumber45 = num1.split('')
+      getListTaiXiu4(parseInt(listNumber45[0]))
+      getListTaiXiu5(parseInt(listNumber45[1]))
+    }
+
     mainFn(num1);
-    // getListTaiXiu(num1)
 
   });
 };
