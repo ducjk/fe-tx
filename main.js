@@ -298,20 +298,20 @@ const mainFn = (num1, title = '') => {
       }
       if (numberOfRepeat <= 6){
         if (numberOfRepeat == 0){
-          // totalNumberRepeat = totalNumberRepeat + 1
-          // //x1
-        }else if (numberOfRepeat == 1){
           totalNumberRepeat = totalNumberRepeat + 1
           //x1
-        }else if(numberOfRepeat == 2){
+        }else if (numberOfRepeat == 1){
           totalNumberRepeat = totalNumberRepeat + 2
           //x3
-        }else if(numberOfRepeat == 3){
+        }else if(numberOfRepeat == 2){
           totalNumberRepeat = totalNumberRepeat + 4
           //x8
+        }else if(numberOfRepeat == 3){
+          totalNumberRepeat = totalNumberRepeat + 8
+          //x20
         }else if(numberOfRepeat == 4 || numberOfRepeat == 5 || numberOfRepeat == 6){
           totalNumberRepeat = totalNumberRepeat + 8
-          //x20 x40 x80 x160
+          //x40 x80 x160
         }
 
         var itemMoney = document.createElement("li");
@@ -322,7 +322,7 @@ const mainFn = (num1, title = '') => {
         itemMoney.scrollIntoView({ behavior: 'smooth', block: 'center' })
 
       }else{
-        totalNumberRepeat = totalNumberRepeat - 152
+        totalNumberRepeat = totalNumberRepeat - 312
         var itemMoney = document.createElement("li");
         itemMoney.classList.add("red");
         itemMoney.textContent = `Thua: ${totalNumberRepeat}`;
