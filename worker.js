@@ -10,5 +10,5 @@ self.onmessage = function(event) {
         .catch(error => {
           console.error('Error:', error);
         });
-    }, 5000);
+    }, 3000);
 };
