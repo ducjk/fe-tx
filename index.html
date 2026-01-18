@@ -1,235 +1,309 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Research</title>
-    <link href='https://fonts.googleapis.com/css?family=Roboto' rel='stylesheet'>
-    <link rel="stylesheet" href="./main.css">
-    <style>
-      body {
-          font-family: 'Roboto';
-          font-size: 16px;
-      }
-    </style>
-  </head>
-  <body>
-    <button class="get-data">Get Data from API</button>
-    <form id="form-2" style="margin: 10px 0;">
-      <label class="">Nhap danh sach so o day: </label>
-      <input name="list-number" class="list-number" type="text"/>
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Research</title>
+  <link href='https://fonts.googleapis.com/css?family=Roboto' rel='stylesheet'>
+  <link rel="stylesheet" href="./main.css">
+  <style>
+    body {
+      font-family: 'Roboto';
+      font-size: 16px;
+    }
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+  <button class="get-data">Get Data from API</button>
+  <form id="form-2" style="margin: 10px 0;">
+    <label class="">Nhap danh sach so o day: </label>
+    <input name="list-number" class="list-number" type="text" />
+  </form>
+
+  <div class="wrap" style="display: flex; ">
+    <button class="get-datas500 btn-getdata">Get Data 500</button>
+    <button class="get-datas1000 btn-getdata">Get Data 1000</button>
+    <button class="get-datas2000 btn-getdata">Get Data 2000</button>
+    <button class="delete-datas btn-getdata">Xóa còn 1000 data</button>
+    <button class="start-play">Bắt đầu đánh</button>
+  </div>
+
+  <div class="wrap" style="display: flex; ">
+    <div class="option">
+      <input type="checkbox" data-name="same-number">
+      <label>Bằng nhau</label>
+    </div>
+
+    <div class="option">
+      <input type="checkbox" data-name="than-one-number">
+      <label>Lớn hơn 1</label>
+    </div>
+
+    <div class="option">
+      <input type="checkbox" data-name="than-two-number">
+      <label>Lớn hơn 2</label>
+    </div>
+
+    <div class="option">
+      <input type="checkbox" data-name="than-ten-number">
+      <label>Lớn hơn 10</label>
+    </div>
+
+    <div class="option">
+      <input type="checkbox" data-name="less-one-number">
+      <label>Bé hơn 1</label>
+    </div>
+
+    <div class="option">
+      <input type="checkbox" data-name="less-two-number">
+      <label>Bé hơn 2</label>
+    </div>
+
+    <div class="option">
+      <input type="checkbox" data-name="less-ten-number">
+      <label>Bé hơn 10</label>
+    </div>
+
+    <div class="option">
+      <input type="checkbox" data-name="reverse-number">
+      <label>Ngược lại</label>
+    </div>
+
+    <div class="option">
+      <input type="checkbox" data-name="gap2-number">
+      <label>Gap 2</label>
+    </div>
+    <div class="option">
+      <input type="checkbox" data-name="send-tele">
+      <label>Send Tele</label>
+    </div>
+    <div class="option">
+      <input type="checkbox" data-name="send-auto">
+      <label>Send Auto</label>
+    </div>
+  </div>
+
+  <div class="wrap-title">
+    <label for="">Nhap ma so vao day: </label>
+    <input type="number" class="input-datetime" />
+    <button class="hidden-input">An o nhap</button>
+  </div>
+  <div class="wrap">
+    <form id="form-1">
+      <label class="title-number"></label>
+      <input name="number" class="number" type="number" min="0" max="99" />
     </form>
+    <span class="number">Time cua so hien tai:
+      <span class="time-play"></span>
+    </span>
+    <span class="number">So can danh:
+      <span class="number-play"></span>
+    </span>
 
-    <div class="wrap-title">
-      <label for="">Nhap ma so vao day: </label>
-      <input type="number" class="input-datetime" />
-      <button class="hidden-input">An o nhap</button>
-    </div>
-    <div class="wrap">
-      <form id="form-1">
-        <label class="title-number"></label>
-        <input name="number" class="number" type="number" min="0" max="99" />
-      </form>
-      <span class="number"
-        >Time cua so hien tai:
-        <span class="time-play"></span>
-      </span>
-      <span class="number"
-        >So can danh:
-        <span class="number-play"></span>
-      </span>
-      
-      <span class="number"
-        >So lan lap lai lon nhat:
-        <span class="number-of-repeat"> </span>
-      </span>
-      <span class="number"
-        >So lan lap lai:
-        <span class="number-of-repeat-now"> </span>
-      </span>
-     
-    </div>
+    <span class="number">So lan lap lai lon nhat:
+      <span class="number-of-repeat"> </span>
+    </span>
+    <span class="number">So lan lap lai:
+      <span class="number-of-repeat-now"> </span>
+    </span>
 
-    <div class="wrap">
-      <span class="number"
-      >Cap so nhan hien tai:
+  </div>
+
+  <div class="wrap">
+
+    <span class="number"><span style="font-size: 18px;font-weight: bold;">Danh sach so can danh:</span>
+      <span class="number-plays"></span>
+    </span>
+
+
+  </div>
+
+  <ul class="list-item"></ul>
+
+
+  <div class="wrap">
+    <span class="number">Cap so nhan hien tai:
       <span class="index-number-money"></span>
     </span>
 
-    <span class="number"
-      >Cap so nhan lon nhat:
+    <span class="number">Cap so nhan lon nhat:
       <span class="index-large-number-money"></span>
     </span>
 
-    <span class="number"
-      >So tien hien tai:
+    <span class="number">So tien hien tai:
       <span class="money-present-number"></span>
     </span>
-    <span class="number"
-      >So tien lon nhat:
+    <span class="number">So tien lon nhat:
       <span class="money-large-number"></span>
     </span>
 
-    <span class="number"
-      >So tien da thang/thua:
+    <span class="number">So tien da thang/thua:
       <span class="money-winlose-number"></span>
     </span>
-    </div>
+  </div>
 
-    <div class="wrap taixiu" style="display: none;">
-      <span class="taixiu-need-play"
-        >Tai Xiu can danh so 1:
-        <span class="number-need-play-1 bold"></span>
-      </span>
-      <span class="taixiu-need-play"
-        >Tai Xiu can danh so 2:
-        <span class="number-need-play-2 bold"></span>
-      </span>
-      <span class="taixiu-need-play"
-        >Tai Xiu can danh so 3:
-        <span class="number-need-play-3 bold"></span>
-      </span>
-      <span class="taixiu-need-play"
-        >Tai Xiu can danh so 4:
-        <span class="number-need-play-4 bold"></span>
-      </span>
-      <span class="taixiu-need-play"
-        >Tai Xiu can danh so 5:
-        <span class="number-need-play-5 bold"></span>
-      </span>
-    </div>
+  <!-- <div style="overflow-x: auto;">
+    <canvas id="myChart"></canvas>
+</div> -->
 
-    <span class="number"
-      >Danh sach cap so nhan:
-      <span class="list-index-number-money"></span>
+
+
+
+  <div class="wrap taixiu" style="display: none;">
+    <span class="taixiu-need-play">Tai Xiu can danh so 1:
+      <span class="number-need-play-1 bold"></span>
     </span>
-    <div class="list-index-number-money"></div>
-    <div class="list-index-number-correct"></div>
-    <div class="list-number-lien-tiep"></div>
-    <div class="number-lien-tiep"></div>
-
-    <div class="data">Danh sach tai xiu so 1:
-      <ul class="list-of-tx1"></ul>
-    </div>
-    <div class="data">Danh sach tai xiu so 2:
-      <ul class="list-of-tx2"></ul>
-    </div>
-    <div class="data">Danh sach tai xiu so 3:
-      <ul class="list-of-tx3"></ul>
-    </div>
-    <div class="data">Danh sach tai xiu so 4:
-      <ul class="list-of-tx4"></ul>
-    </div>
-    <div class="data">Danh sach tai xiu so 5:
-      <ul class="list-of-tx5"></ul>
-    </div>
+    <span class="taixiu-need-play">Tai Xiu can danh so 2:
+      <span class="number-need-play-2 bold"></span>
+    </span>
+    <span class="taixiu-need-play">Tai Xiu can danh so 3:
+      <span class="number-need-play-3 bold"></span>
+    </span>
+    <span class="taixiu-need-play">Tai Xiu can danh so 4:
+      <span class="number-need-play-4 bold"></span>
+    </span>
+    <span class="taixiu-need-play">Tai Xiu can danh so 5:
+      <span class="number-need-play-5 bold"></span>
+    </span>
+  </div>
 
 
-    <div class="data">Danh sach tien thang thua voi so trung:
-      <ul class="total-num-repeat list-reverse"></ul>
-    </div>
+  <span class="number">Danh sach cap so nhan:
+    <span class="list-index-number-money"></span>
+  </span>
+  <div class="list-index-number-money"></div>
+  <div class="list-index-number-correct"></div>
+  <div class="list-number-lien-tiep"></div>
+  <div class="number-lien-tiep"></div>
 
-    <ul class="list-item"></ul>
 
-    <div class="data">
-      <span>Cac so da ra trong 10 lan gan nhat: </span>
-      <span class="data-analysis"></span>
-    </div>
-    <div class="data">
-      <span>Cac so da ra trong 20 lan gan nhat: </span>
-      <span class="data-analysis20"></span>
-    </div>
-    <div class="data">
-      <span>Cac so da ra trong 30 lan gan nhat: </span>
-      <span class="data-analysis30"></span>
-    </div>
+  <div class="data">Danh sach tai xiu so 1:
+    <ul class="list-of-tx1"></ul>
+  </div>
+  <div class="data">Danh sach tai xiu so 2:
+    <ul class="list-of-tx2"></ul>
+  </div>
+  <div class="data">Danh sach tai xiu so 3:
+    <ul class="list-of-tx3"></ul>
+  </div>
+  <div class="data">Danh sach tai xiu so 4:
+    <ul class="list-of-tx4"></ul>
+  </div>
+  <div class="data">Danh sach tai xiu so 5:
+    <ul class="list-of-tx5"></ul>
+  </div>
 
-    <div class="analysis data">
-      <span>Danh sach cac so da trung nhau: </span><br />
-      <ul class="same-number"></ul>
-    </div>
-    <div class="analysis data">
-      <span>Danh sach cac so hon 1: </span>
-      <br />
-      <ul class="than-one-number"></ul>
-    </div>
-    <div class="analysis data">
-      <span>Danh sach cac so hon 2: </span>
-      <br />
-      <ul class="than-two-number"></ul>
-    </div>
-    <div class="analysis data">
-      <span>Danh sach cac so hon 10: </span>
-      <br />
-      <ul class="than-ten-number"></ul>
-    </div>
-    <div class="analysis data">
-      <span>Danh sach cac so thua 1: </span>
-      <br />
-      <ul class="less-one-number"></ul>
-    </div>
-    <div class="analysis data">
-      <span>Danh sach cac so thua 2: </span>
-      <br />
-      <ul class="less-two-number"></ul>
-    </div>
-    <div class="analysis data">
-      <span>Danh sach cac so thua 10: </span>
-      <br />
-      <ul class="less-ten-number"></ul>
-    </div>
-    <div class="analysis data">
-      <span>Danh sach cac so trung voi so nghich dao: </span>
-      <br />
-      <ul class="reverse-number"></ul>
-    </div>
 
-    
-    <div class="data">
-      Danh sách số trùng cap so:
+  <div class="data" style="display: none;">Danh sach tien thang thua voi so trung:
+    <ul class="total-num-repeat list-reverse"></ul>
+  </div>
 
-      <ul class="list-same-data"></ul>
-    </div>
+  
 
-    <div class="data">
-      Danh sách số trùng với số đuôi:
+  <div class="data">
+    <span>Cac so da ra trong 10 lan gan nhat: </span>
+    <span class="data-analysis"></span>
+  </div>
+  <div class="data">
+    <span>Cac so da ra trong 20 lan gan nhat: </span>
+    <span class="data-analysis20"></span>
+  </div>
+  <div class="data">
+    <span>Cac so da ra trong 30 lan gan nhat: </span>
+    <span class="data-analysis30"></span>
+  </div>
 
-      <ul class="list-tag-data" style="display: none;"></ul>
-    </div>
+  <div class="analysis data">
+    <span>Danh sach cac so da trung nhau: </span><br />
+    <ul class="same-number"></ul>
+  </div>
+  <div class="analysis data">
+    <span>Danh sach cac so hon 1: </span>
+    <br />
+    <ul class="than-one-number"></ul>
+  </div>
+  <div class="analysis data">
+    <span>Danh sach cac so hon 2: </span>
+    <br />
+    <ul class="than-two-number"></ul>
+  </div>
+  <div class="analysis data">
+    <span>Danh sach cac so hon 10: </span>
+    <br />
+    <ul class="than-ten-number"></ul>
+  </div>
+  <div class="analysis data">
+    <span>Danh sach cac so thua 1: </span>
+    <br />
+    <ul class="less-one-number"></ul>
+  </div>
+  <div class="analysis data">
+    <span>Danh sach cac so thua 2: </span>
+    <br />
+    <ul class="less-two-number"></ul>
+  </div>
+  <div class="analysis data">
+    <span>Danh sach cac so thua 10: </span>
+    <br />
+    <ul class="less-ten-number"></ul>
+  </div>
+  <div class="analysis data">
+    <span>Danh sach cac so trung voi so nghich dao: </span>
+    <br />
+    <ul class="reverse-number"></ul>
+  </div>
 
-    <div class="data">Danh sach nhung so tien da ra:
-      <ul class="total-money"></ul>
-    </div>
+  <div class="analysis data">
+    <span>Danh sach cac so trung voi so gap 2: </span>
+    <br />
+    <ul class="gap2-number"></ul>
+  </div>
 
-    
 
-    <div class="data">Danh sach tai xiu da win so 1:
-      <ul class="num-correct-1"></ul>
-    </div>
+  <div class="data">
+    Danh sách số trùng cap so:
 
-    <div class="data">Danh sach tai xiu da win so 2:
-      <ul class="num-correct-2"></ul>
-    </div>
+    <ul class="list-same-data"></ul>
+  </div>
 
-    <div class="data">Danh sach tai xiu da win so 3:
-      <ul class="num-correct-3"></ul>
-    </div>
+  <div class="data">
+    Danh sách số trùng với số đuôi:
 
-    <div class="data">Danh sach tai xiu da win so 4:
-      <ul class="num-correct-4"></ul>
-    </div>
+    <ul class="list-tag-data" style="display: none;"></ul>
+  </div>
 
-    <div class="data">Danh sach tai xiu da win so 5:
-      <ul class="num-correct-5"></ul>
-    </div>
-    
-    <div class="data">Danh sach tien thang thua voi so trung voi list number need play bang 3:
-      <ul class="total-num-need-play-3"></ul>
-    </div>
-    <div class="data">Danh sach tien thang thua voi so trung voi list number need play bang 4:
-      <ul class="total-num-need-play-4"></ul>
-    </div>
+  <div class="data">Danh sach nhung so tien da ra:
+    <ul class="total-money"></ul>
+  </div>
 
-  </body>
-  <script src="./main.js"></script>
+
+
+  <div class="data">Danh sach tai xiu da win so 1:
+    <ul class="num-correct-1"></ul>
+  </div>
+
+  <div class="data">Danh sach tai xiu da win so 2:
+    <ul class="num-correct-2"></ul>
+  </div>
+
+  <div class="data">Danh sach tai xiu da win so 3:
+    <ul class="num-correct-3"></ul>
+  </div>
+
+  <div class="data">Danh sach tai xiu da win so 4:
+    <ul class="num-correct-4"></ul>
+  </div>
+
+  <div class="data">Danh sach tai xiu da win so 5:
+    <ul class="num-correct-5"></ul>
+  </div>
+
+  
+
+</body>
+<script src="./main.js"></script>
+
 </html>

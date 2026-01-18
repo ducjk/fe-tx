@@ -5,6 +5,7 @@
 		}
 	],
 	"settings": {
-		"liveServer.settings.multiRootWorkspaceName": "75STX"
+		"liveServer.settings.multiRootWorkspaceName": "75STX",
+		"liveServer.settings.port": 5505
 	}
 }

@@ -12,6 +12,59 @@
   font-weight: bold;
   font-size: 22px;
 }
+
+.highlight{
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: rgba(0, 128, 0, 0.4);
+}
+
+.lowlight{
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: rgba(255, 0, 0, 0.4); 
+  color: black;
+}
+
+.option{
+  margin: 10px 4px;
+  border: 1px solid #999;
+  padding: 8px;
+  border-radius: 8px;
+  transition: background 0.8s;
+}
+
+/* Khi checkbox được check */
+
+
+.option:has(input:checked) {
+  background-color: #4caf50;
+  color: white;
+  border: 1px solid #f94168;
+
+}
+
+.highlight-win{
+  padding: 4px;
+  background-color: green !important;
+  border: 1px solid darkgreen;
+}
+
+.highlight-lose{
+  padding: 4px;
+  background-color: black !important;
+  border: 1px solid darkred;
+}
+
+.btn-getdata {
+  padding: 6px 10px;
+  margin: 4px 20px;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 8px;
+}
+
 .wrap {
   display: flex;
   justify-content: left;
@@ -28,7 +81,7 @@
   font-weight: 600;
 }
 .data {
-  font-size: 18px;
+  font-size: 14px;
   font-weight: bold;
 }
 .list-item {
@@ -68,7 +121,7 @@
   display: flex;
   width: 90vw;
   overflow-x: auto;
-  padding: 10px;
+  padding: 2px;
   border: 1px solid #999;
   border-radius: 6px;
 }
@@ -80,11 +133,11 @@
   font-size: 12px;
 }
 .list-of-tx1 li span{
-  width: 20px;
-  height: 20px;
+  width: 16px;
+  height: 16px;
   margin: 2px 0;
   text-align: center;
-  line-height: 20px;
+  line-height: 16px;
   color: white;
   border-radius: 999px;
 }
@@ -103,11 +156,11 @@
   font-size: 12px;
 }
 .list-of-tx1 li span{
-  width: 20px;
-  height: 20px;
+  width: 16px;
+  height: 16px;
   margin: 2px 0;
   text-align: center;
-  line-height: 20px;
+  line-height: 16px;
   color: white;
   border-radius: 999px;
 }
@@ -124,7 +177,7 @@
   display: flex;
   width: 90vw;
   overflow-x: auto;
-  padding: 10px;
+  padding: 2px;
   border: 1px solid #999;
   border-radius: 6px;
 }
@@ -135,11 +188,11 @@
   font-size: 12px;
 }
 .list-of-tx2 li span{
-  width: 20px;
-  height: 20px;
+  width: 16px;
+  height: 16px;
   margin: 2px 0;
   text-align: center;
-  line-height: 20px;
+  line-height: 16px;
   color: white;
   border-radius: 999px;
 }
@@ -156,7 +209,7 @@
   display: flex;
   width: 90vw;
   overflow-x: auto;
-  padding: 10px;
+  padding: 2px;
   border: 1px solid #999;
   border-radius: 6px;
 }
@@ -168,11 +221,11 @@
   font-size: 12px;
 }
 .list-of-tx3 li span{
-  width: 20px;
-  height: 20px;
+  width: 16px;
+  height: 16px;
   margin: 2px 0;
   text-align: center;
-  line-height: 20px;
+  line-height: 16px;
   color: white;
   border-radius: 999px;
 }
@@ -189,7 +242,7 @@
   display: flex;
   width: 90vw;
   overflow-x: auto;
-  padding: 10px;
+  padding: 2px;
   border: 1px solid #999;
   border-radius: 6px;
 }
@@ -201,11 +254,11 @@
   font-size: 12px;
 }
 .list-of-tx4 li span{
-  width: 20px;
-  height: 20px;
+  width: 16px;
+  height: 16px;
   margin: 2px 0;
   text-align: center;
-  line-height: 20px;
+  line-height: 16px;
   color: white;
   border-radius: 999px;
 }
@@ -222,15 +275,15 @@
   display: flex;
   width: 90vw;
   overflow-x: auto;
-  padding: 10px;
+  padding: 2px;
   border: 1px solid #999;
   border-radius: 6px;
 }
-.list-of-tx3{
+.list-of-tx5{
   display: flex;
   width: 90vw;
   overflow-x: auto;
-  padding: 10px;
+  padding: 2px;
   border: 1px solid #999;
   border-radius: 6px;
 }
@@ -242,11 +295,11 @@
   font-size: 12px;
 }
 .list-of-tx5 li span{
-  width: 20px;
-  height: 20px;
+  width: 16px;
+  height: 16px;
   margin: 2px 0;
   text-align: center;
-  line-height: 20px;
+  line-height: 16px;
   color: white;
   border-radius: 999px;
 }

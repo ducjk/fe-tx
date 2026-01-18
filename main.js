@@ -3,7 +3,9 @@ const number = document.querySelector(".number");
 
 const form = document.querySelector("#form-1");
 const listItem = document.querySelector(".list-item");
+const startPlay = document.querySelector(".start-play");
 const numberPlays = document.querySelector(".number-play");
+const listNumberPlays = document.querySelector(".number-plays");
 const numberRepeat = document.querySelector(".number-of-repeat");
 const numberRepeatNow = document.querySelector(".number-of-repeat-now");
 const dataAnalysis = document.querySelector(".data-analysis");
@@ -17,6 +19,12 @@ const wrapTitle = document.querySelector(".wrap-title");
 const totalMoneyEl = document.querySelector(".total-money");
 const listNumberCorrect = document.querySelector(".list-index-number-correct");
 
+const getDatas500 = document.querySelector(".get-datas500");
+const getDatas1000 = document.querySelector(".get-datas1000");
+const getDatas2000 = document.querySelector(".get-datas2000");
+const deleteData = document.querySelector(".delete-datas");
+
+
 const sameNumberEl = document.querySelector(".same-number");
 const thanOneNumberEl = document.querySelector(".than-one-number");
 const thanTwoNumberEl = document.querySelector(".than-two-number");
@@ -26,6 +34,7 @@ const lessOneNumberEl = document.querySelector(".less-one-number");
 const lessTwoNumberEl = document.querySelector(".less-two-number");
 const lessTenNumberEl = document.querySelector(".less-ten-number");
 const reverseNumberEl = document.querySelector(".reverse-number");
+const gap2NumberEl = document.querySelector(".gap2-number");
 
 const form2 = document.querySelector("#form-2");
 const listNumbered = document.querySelector(".list-number");
@@ -59,10 +68,8 @@ const numCorrect5 = document.querySelector('.num-correct-5')
 const numberNeedPlay5 = document.querySelector('.number-need-play-5')
 const totalNumberRepeatEl = document.querySelector('.total-num-repeat')
 
-const totalNumNeedPlayEl = document.querySelector('.total-num-need-play-3')
 let totalNumNeedPlay = 0
 
-const totalNumNeedPlay4El = document.querySelector('.total-num-need-play-4')
 
 const moneyPreSentNumberEl = document.querySelector('.money-present-number')
 const moneyLargeNumberEl = document.querySelector('.money-large-number')
@@ -71,6 +78,10 @@ const moneyWinlosNumberEl = document.querySelector('.money-winlose-number')
 const indexTempEl = document.querySelector('.index-number-money')
 const indexLargeTempEl = document.querySelector('.index-large-number-money')
 const listIndexNumberMoneyEl = document.querySelector('.list-index-number-money')
+
+const ctx = document.getElementById('myChart');
+
+const checkboxes = document.querySelectorAll('input[type="checkbox"]');
 
 
 let totalNumNeedPlay4 = 0
@@ -88,6 +99,7 @@ let totalMoneyNum2 = 0
 let totalMoneyNum3 = 0
 let totalMoneyNum4 = 0
 let totalMoneyNum5 = 0
+let totalMoneyNum8 = 0
 
 let tempIndex = 1
 let tempLargeIndex = 1
@@ -118,11 +130,18 @@ let listOfThanTenNumber = [];
 let listOfReverseNumber = [];
 let listOfNumberLienTiep = [];
 let listOfTaiXiu = [];
+let listOfGap2Number = [];
+let listOfNumberNeedPlayAndNum = [];
+let numberCorrects = []
+let numberInCorrects = []
 
 for (let i = 0; i < 100; i++) {
   numbers[i] = new Array();
+  numberCorrects[i] = new Array();
+  numberInCorrects[i] = new Array();
   probalityNumber[i] = 0;
   listOfIndexNumberCorrect[i] = 0;
+
 }
 
 let preventNumber = -1;
@@ -145,11 +164,150 @@ let tempTotalNumberRepeat = 0
 let totalRealNumberReapeat = 0
 let tempTotalNumberRepeat100 = 0
 let totalRealNumberReapeat100 = 0
+let startPlaying = false
+let indexNumber = -1
+
+
+let numbersNeedPlays = [];
+
+let totalOfNumber4 = 0
+let totalOfNumber5 = 0
+let tamNum1 = -1
+let tamNum2 = -1
+let tamNum3 = -1
+let tamNum4 = -1
+let tamNum5 = -1
+
+let listOfCorrectThree = [
+  {
+    name: 'Same number',
+    isPlay: -1,
+    totalBet: 0,
+    totalWin: 0,
+    playing: false
+  },
+  {
+    name: 'Less one',
+    isPlay: -1,
+    totalBet: 0,
+    totalWin: 0,
+    playing: false
+  },
+  {
+    name: 'Less two',
+    isPlay: -1,
+    totalBet: 0,
+    totalWin: 0,
+    playing: false
+  },
+  {
+    name: 'Less ten',
+    isPlay: -1,
+    totalBet: 0,
+    totalWin: 0,
+    playing: false
+  },
+  {
+    name: 'Than one',
+    isPlay: -1,
+    totalBet: 0,
+    totalWin: 0,
+    playing: false
+  },
+  {
+    name: 'Than two',
+    isPlay: -1,
+    totalBet: 0,
+    totalWin: 0,
+    playing: false
+  },
+  {
+    name: 'Than ten',
+    isPlay: -1,
+    totalBet: 0,
+    totalWin: 0,
+    playing: false
+  },
+  {
+    name: 'Reverse number',
+    isPlay: -1,
+    totalBet: 0,
+    totalWin: 0,
+    playing: false
+  },
+]
+
+let listOfNumberNeedPlay = [
+  {
+    name: 'Same number',
+    isPlay: -1,
+  },
+  {
+    name: 'Than one',
+    isPlay: -1,
+  },
+  {
+    name: 'Than two',
+    isPlay: -1,
+  },
+  {
+    name: 'Than ten',
+    isPlay: -1,
+  },
+  {
+    name: 'Less one',
+    isPlay: -1,
+  },
+  {
+    name: 'Less two',
+    isPlay: -1,
+  },
+  {
+    name: 'Less ten',
+    isPlay: -1,
+  },
+  {
+    name: 'Reverse number',
+    isPlay: -1,
+  },
+  {
+    name: 'Gap 2 number',
+    isPlay: -1,
+  },
+  {
+    name: 'Send tele',
+    isPlay: -1,
+  },
+  {
+    name: 'Send auto',
+    isPlay: -1,
+  },
+]
 
 let totalListSameNumber = 0
 
 let listNumberDeDacBiet4 = []
 let listNumberDeDacBiet5 = []
+
+let listOfNumber4 = []
+let listOfNumber5 = []
+
+let prevTitle = '0'
+
+let totalNumberNeedPlay = 0
+let totalNumerPlayWithTable = 0
+
+let checkThangHayThua = -1
+let tongSoThang = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+let tongSoThua = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+
+let isPlay5 = false
+let isPlay4 = false
+let isPlay3 = false
+let isPlay2 = false
+let isPlay1 = false
+
+
 
 for (let i = 0; i < 10; i++) {
   listNumberDeDacBiet4[i] = 0
@@ -200,6 +358,11 @@ const convertNumberToTime = (num) => {
   return addTwoTime(stoneTime, result);
 };
 
+const returnTime = (num) => {
+  const time = convertNumberToTime(num)
+  return time.split(':')[0]
+}
+
 const isSameNumber = (num1, num2) => {
   if (num1 <= 49 && num2 <= 49) return true;
   else if (num1 > 49 && num2 > 49) {
@@ -217,8 +380,139 @@ const getNumberTitle = (num) => {
   } else return num + 1;
 };
 
-const hanldeWithTX = (listOfTX, num) => {
-  if (listOfTX.childElementCount > 7) {
+const handleGetData = async (apiURL) => {
+  try {
+    const response = await fetch(apiURL);
+    const data = await response.json();
+    return data; // <-- Trả về đúng dữ liệu
+  } catch (error) {
+    console.error('Error:', error);
+    return null;
+  }
+};
+
+
+checkboxes.forEach(checkbox => {
+  checkbox.addEventListener('change', function () {
+    const optionName = this.dataset.name;
+
+    if (this.checked) {
+      switch (optionName) {
+        case 'same-number':
+          listOfNumberNeedPlay[0].isPlay = 1
+          break;
+        case 'than-one-number':
+          listOfNumberNeedPlay[1].isPlay = 1
+          break;
+        case 'than-two-number':
+          listOfNumberNeedPlay[2].isPlay = 1
+          break;
+        case 'than-ten-number':
+          listOfNumberNeedPlay[3].isPlay = 1
+          break;
+        case 'less-one-number':
+          listOfNumberNeedPlay[4].isPlay = 1
+          break;
+        case 'less-two-number':
+          listOfNumberNeedPlay[5].isPlay = 1
+          break;
+        case 'less-ten-number':
+          listOfNumberNeedPlay[6].isPlay = 1
+          break;
+        case 'reverse-number':
+          listOfNumberNeedPlay[7].isPlay = 1
+          break;
+        case 'gap2-number':
+          listOfNumberNeedPlay[8].isPlay = 1
+          break;
+        case 'send-tele':
+          listOfNumberNeedPlay[9].isPlay = 1
+          break;
+        case 'send-auto':
+          listOfNumberNeedPlay[10].isPlay = 1
+          break;
+        default:
+          break;
+      }
+    } else {
+      switch (optionName) {
+        case 'same-number':
+          listOfNumberNeedPlay[0].isPlay = -1
+          break;
+        case 'than-one-number':
+          listOfNumberNeedPlay[1].isPlay = -1
+          break;
+        case 'than-two-number':
+          listOfNumberNeedPlay[2].isPlay = -1
+          break;
+        case 'than-ten-number':
+          listOfNumberNeedPlay[3].isPlay = -1
+          break;
+        case 'less-one-number':
+          listOfNumberNeedPlay[4].isPlay = -1
+          break;
+        case 'less-two-number':
+          listOfNumberNeedPlay[5].isPlay = -1
+          break;
+        case 'less-ten-number':
+          listOfNumberNeedPlay[6].isPlay = -1
+          break;
+        case 'reverse-number':
+          listOfNumberNeedPlay[7].isPlay = -1
+          break;
+        case 'gap2-number':
+          listOfNumberNeedPlay[8].isPlay = -1
+          break;
+        case 'send-tele':
+          listOfNumberNeedPlay[9].isPlay = -1
+          break;
+        case 'send-auto':
+          listOfNumberNeedPlay[10].isPlay = -1
+          break;
+        default:
+          break;
+      }
+    }
+
+  });
+});
+
+const handlerSendTele = async (data) => {
+  let datas = await handleGetData(`http://localhost:3002/play?title=${data}`)
+}
+
+const handlerSendAuto = async (numOf, taiXiu, amount) => {
+  let datas = await handleGetData(`http://localhost:3005/play?numof=${numOf}&taixiu=${taiXiu}&amount=${amount}`)
+}
+
+const handleRenderMultiData = (datas) => {
+  datas.forEach(data => {
+    if (prevTitle == 0)
+      console.log(data.title)
+    if (prevTitle != data.title) {
+      prevTitle = data.title
+      let num = parseInt(data.number.slice(-2)).toString()
+      let num1 = data.number.split('')[0]
+      let num2 = data.number.split('')[1]
+      let num3 = data.number.split('')[2]
+      let num4 = data.number.split('')[3]
+      let num5 = data.number.split('')[4]
+
+      handleCalculatorNumber4(num1, num2, num3, num4, num5)
+
+      mainFn(num, data.title)
+      getListTaiXiu1(num1)
+      getListTaiXiu2(num2)
+      getListTaiXiu3(num3)
+      getListTaiXiu4(num4)
+      getListTaiXiu5(num5)
+      number.value = num
+    }
+  })
+}
+
+const handleTxThan8 = (listOfTX, num, number) => {
+  if (listOfTX.childElementCount > 11) {
     const lastChildEl = listOfTX.lastChild
     const prevlastChildEl1 = lastChildEl.previousElementSibling
     const prevlastChildEl2 = prevlastChildEl1.previousElementSibling
@@ -227,183 +521,363 @@ const hanldeWithTX = (listOfTX, num) => {
     const prevlastChildEl5 = prevlastChildEl4.previousElementSibling
     const prevlastChildEl6 = prevlastChildEl5.previousElementSibling
     const prevlastChildEl7 = prevlastChildEl6.previousElementSibling
+    const prevlastChildEl8 = prevlastChildEl7.previousElementSibling
+    const prevlastChildEl9 = prevlastChildEl8.previousElementSibling
 
-    // if (lastChildEl.childElementCount > 4 && prevlastChildEl1.childElementCount > 2){
-    //   console.log('zo danh may');
-
-    // }else if (lastChildEl.childElementCount == 1 && ((prevlastChildEl1.childElementCount > 3 &&
-    //   prevlastChildEl2.childElementCount > 4))){
-    //     console.log(`Danh ${num} nay`)
-    // }else if (lastChildEl.childElementCount == 2 && ((prevlastChildEl1.childElementCount > 3 &&
-    //   prevlastChildEl2.childElementCount > 4))){
-    //     totalMoneyNum4 = totalMoneyNum4 + 1
-    //     console.log(`Total ${num}: `, totalMoneyNum4)
-    // }else if(lastChildEl.childElementCount == 2 && prevlastChildEl1.childElementCount == 1
-    //    && ((prevlastChildEl3.childElementCount > 3 &&
-    //   prevlastChildEl2.childElementCount > 4))){
-    //     totalMoneyNum4 = totalMoneyNum4 + 2
-    //     console.log(`Total ${num}: `, totalMoneyNum4)
-    //   }else if(lastChildEl.childElementCount == 2 && prevlastChildEl1.childElementCount == 1 
-    //     && prevlastChildEl2.childElementCount == 1 && ((prevlastChildEl4.childElementCount > 3 &&
-    //   prevlastChildEl3.childElementCount > 4))){
-    //     totalMoneyNum4 = totalMoneyNum4 + 4
-    //     console.log(`Total ${num}: `, totalMoneyNum4)
-    //   }else if(lastChildEl.childElementCount == 2 && prevlastChildEl1.childElementCount == 1 
-    //     && prevlastChildEl2.childElementCount == 1 && prevlastChildEl3.childElementCount == 1 && ((prevlastChildEl5.childElementCount > 3 &&
-    //   prevlastChildEl4.childElementCount > 4))){
-    //     totalMoneyNum4 = totalMoneyNum4 + 8
-    //     console.log(`Total ${num}: `, totalMoneyNum4)
-    //   }else if(lastChildEl.childElementCount == 1 && prevlastChildEl1.childElementCount == 1 
-    //     && prevlastChildEl2.childElementCount == 1 && prevlastChildEl3.childElementCount == 1 && prevlastChildEl4.childElementCount == 1 && ((prevlastChildEl6.childElementCount > 3 &&
-    //   prevlastChildEl5.childElementCount > 4))){
-    //     totalMoneyNum4 = totalMoneyNum4 - 32
-    //     console.log(`Total ${num}: `, totalMoneyNum4)
-    //   }
-
-
-    {if ((prevlastChildEl1.childElementCount > 4 &&
-      lastChildEl.childElementCount > 3) || (prevlastChildEl1.childElementCount > 3 &&
-        lastChildEl.childElementCount > 4) || (prevlastChildEl1.childElementCount == 4 &&
-      lastChildEl.childElementCount == 4) || (prevlastChildEl1.childElementCount == 3 &&
-        lastChildEl.childElementCount == 3)) {
+    if ((lastChildEl.childElementCount == 1 && prevlastChildEl1.childElementCount == 2 && prevlastChildEl2.childElementCount == 3 && prevlastChildEl3.childElementCount >= 3) ||
+      (lastChildEl.childElementCount == 3 && prevlastChildEl1.childElementCount == 2 && prevlastChildEl2.childElementCount == 1 && prevlastChildEl3.childElementCount >= 3)) {
       console.log('zo danh may ', num);
       audio.play();
+      if (listOfNumberNeedPlay[9].isPlay == 1) handlerSendTele(`Zo danh may ${num} ${numberTime}`)
 
-    } else if (lastChildEl.childElementCount == 1 && ((prevlastChildEl1.childElementCount > 4 &&
-      prevlastChildEl2.childElementCount > 3) || (prevlastChildEl1.childElementCount > 3 &&
-        prevlastChildEl2.childElementCount > 4) || (prevlastChildEl1.childElementCount == 4 &&
-      prevlastChildEl2.childElementCount == 4) || (prevlastChildEl1.childElementCount == 3 &&
-        prevlastChildEl2.childElementCount == 3))) {
-      console.log(`Danh ${num} nay`)
-    } else if (lastChildEl.childElementCount == 2 && ((prevlastChildEl1.childElementCount > 4 &&
-      prevlastChildEl2.childElementCount > 3) || (prevlastChildEl1.childElementCount > 3 &&
-        prevlastChildEl2.childElementCount > 4) || (prevlastChildEl1.childElementCount == 4 &&
-      prevlastChildEl2.childElementCount ==4) || (prevlastChildEl1.childElementCount == 3 &&
-        prevlastChildEl2.childElementCount ==3))) {
-      totalMoneyNum4 = totalMoneyNum4 + 1
-      console.log(`Total ${num}: `, totalMoneyNum4)
-    } else if (lastChildEl.childElementCount == 2 && prevlastChildEl1.childElementCount == 1
-      && ((prevlastChildEl2.childElementCount > 4 &&
-        prevlastChildEl3.childElementCount > 3) || (prevlastChildEl3.childElementCount > 3 &&
-          prevlastChildEl2.childElementCount > 4) || (prevlastChildEl2.childElementCount == 4 &&
-        prevlastChildEl3.childElementCount ==4) || (prevlastChildEl3.childElementCount == 3 &&
-          prevlastChildEl2.childElementCount ==3))) {
-      totalMoneyNum4 = totalMoneyNum4 + 2
-      console.log(`Total ${num}: `, totalMoneyNum4)
-    } else if (lastChildEl.childElementCount == 2 && prevlastChildEl1.childElementCount == 1
-      && prevlastChildEl2.childElementCount == 1 && ((prevlastChildEl3.childElementCount > 4 &&
-        prevlastChildEl4.childElementCount > 3) || (prevlastChildEl4.childElementCount > 3 &&
-          prevlastChildEl3.childElementCount > 4) || (prevlastChildEl3.childElementCount == 4 &&
-        prevlastChildEl4.childElementCount ==4) || (prevlastChildEl4.childElementCount == 3 &&
-          prevlastChildEl3.childElementCount ==3))) {
-      totalMoneyNum4 = totalMoneyNum4 + 4
-      console.log(`Total ${num}: `, totalMoneyNum4)
-    } else if (lastChildEl.childElementCount == 2 && prevlastChildEl1.childElementCount == 1
-      && prevlastChildEl2.childElementCount == 1 && prevlastChildEl3.childElementCount == 1 && ((prevlastChildEl4.childElementCount > 4 &&
-        prevlastChildEl5.childElementCount > 3) || (prevlastChildEl5.childElementCount > 3 &&
-          prevlastChildEl4.childElementCount > 4) || (prevlastChildEl4.childElementCount == 4 &&
-        prevlastChildEl5.childElementCount ==4) || (prevlastChildEl5.childElementCount == 3 &&
-          prevlastChildEl4.childElementCount ==3))) {
-      totalMoneyNum4 = totalMoneyNum4 + 8
-      console.log(`Total ${num}: `, totalMoneyNum4)
-    } else if (lastChildEl.childElementCount == 1 && prevlastChildEl1.childElementCount == 1
-      && prevlastChildEl2.childElementCount == 1 && prevlastChildEl3.childElementCount == 1 && prevlastChildEl4.childElementCount == 1 && ((prevlastChildEl5.childElementCount > 4 &&
-        prevlastChildEl6.childElementCount > 3) || (prevlastChildEl6.childElementCount > 3 &&
-          prevlastChildEl5.childElementCount > 4) || (prevlastChildEl5.childElementCount == 4 &&
-        prevlastChildEl6.childElementCount ==4) || (prevlastChildEl6.childElementCount == 3 &&
-          prevlastChildEl5.childElementCount ==3))) {
-      totalMoneyNum4 = totalMoneyNum4 - 32
-      console.log(`Total ${num}: `, totalMoneyNum4)
-    }}
+    } else if (((prevlastChildEl1.childElementCount == 1 && prevlastChildEl2.childElementCount == 2 && prevlastChildEl3.childElementCount == 3 && prevlastChildEl4.childElementCount >= 3) ||
+      (prevlastChildEl1.childElementCount == 3 && prevlastChildEl2.childElementCount == 2 && prevlastChildEl3.childElementCount == 1 && prevlastChildEl4.childElementCount >= 3)) && lastChildEl.childElementCount == 2) {
+      totalMoneyNum8 = totalMoneyNum8 + 1
+      console.log(`Thang ${convertNumberToTime(numberTime)} Total ${num}: `, totalMoneyNum8)
+      if (listOfNumberNeedPlay[9].isPlay == 1) handlerSendTele(`Thang ${convertNumberToTime(numberTime)} Total ${num}:  ${totalMoneyNum8}`)
+      lastChildEl.lastChild.classList.add('highlight-win')
 
-    // {if ((prevlastChildEl1.childElementCount > 4 &&
-    //   prevlastChildEl2.childElementCount > 3) || (prevlastChildEl1.childElementCount > 3 &&
-    //     prevlastChildEl2.childElementCount > 4)) {
-    //   console.log('zo danh may');
-    //   audio.play();
 
-    // } else if (lastChildEl.childElementCount == 1 && ((prevlastChildEl1.childElementCount > 4 &&
-    //   prevlastChildEl2.childElementCount > 3) || (prevlastChildEl1.childElementCount > 3 &&
-    //     prevlastChildEl2.childElementCount > 4))) {
-    //   console.log(`Danh ${num} nay`)
-    // } else if (lastChildEl.childElementCount == 2 && ((prevlastChildEl1.childElementCount > 4 &&
-    //   prevlastChildEl2.childElementCount > 3) || (prevlastChildEl1.childElementCount > 3 &&
-    //     prevlastChildEl2.childElementCount > 4))) {
-    //   totalMoneyNum4 = totalMoneyNum4 + 1
-    //   console.log(`Total ${num}: `, totalMoneyNum4)
-    // } else if (lastChildEl.childElementCount == 2 && prevlastChildEl1.childElementCount == 1
-    //   && ((prevlastChildEl2.childElementCount > 4 &&
-    //     prevlastChildEl3.childElementCount > 3) || (prevlastChildEl3.childElementCount > 3 &&
-    //       prevlastChildEl2.childElementCount > 4))) {
-    //   totalMoneyNum4 = totalMoneyNum4 + 2
-    //   console.log(`Total ${num}: `, totalMoneyNum4)
-    // } else if (lastChildEl.childElementCount == 2 && prevlastChildEl1.childElementCount == 1
-    //   && prevlastChildEl2.childElementCount == 1 && ((prevlastChildEl3.childElementCount > 4 &&
-    //     prevlastChildEl4.childElementCount > 3) || (prevlastChildEl4.childElementCount > 3 &&
-    //       prevlastChildEl3.childElementCount > 4))) {
-    //   totalMoneyNum4 = totalMoneyNum4 + 4
-    //   console.log(`Total ${num}: `, totalMoneyNum4)
-    // } else if (lastChildEl.childElementCount == 2 && prevlastChildEl1.childElementCount == 1
-    //   && prevlastChildEl2.childElementCount == 1 && prevlastChildEl3.childElementCount == 1 && ((prevlastChildEl4.childElementCount > 4 &&
-    //     prevlastChildEl5.childElementCount > 3) || (prevlastChildEl5.childElementCount > 3 &&
-    //       prevlastChildEl4.childElementCount > 4))) {
-    //   totalMoneyNum4 = totalMoneyNum4 + 8
-    //   console.log(`Total ${num}: `, totalMoneyNum4)
-    // } else if (lastChildEl.childElementCount == 1 && prevlastChildEl1.childElementCount == 1
-    //   && prevlastChildEl2.childElementCount == 1 && prevlastChildEl3.childElementCount == 1 && prevlastChildEl4.childElementCount == 1 && ((prevlastChildEl5.childElementCount > 4 &&
-    //     prevlastChildEl6.childElementCount > 3) || (prevlastChildEl6.childElementCount > 3 &&
-    //       prevlastChildEl5.childElementCount > 4))) {
-    //   totalMoneyNum4 = totalMoneyNum4 - 32
-    //   console.log(`Total ${num}: `, totalMoneyNum4)
-    // }}
 
-  // if ((prevlastChildEl1.childElementCount == 4 &&
-  //   prevlastChildEl2.childElementCount == 4) || (prevlastChildEl1.childElementCount == 3 &&
-  //     prevlastChildEl2.childElementCount == 3)) {
-  //   console.log('zo danh may');
-  //   audio.play();
+    } else if (((prevlastChildEl1.childElementCount == 1 && prevlastChildEl2.childElementCount == 2 && prevlastChildEl3.childElementCount == 3 && prevlastChildEl4.childElementCount >= 3) ||
+      (prevlastChildEl1.childElementCount == 3 && prevlastChildEl2.childElementCount == 2 && prevlastChildEl3.childElementCount == 1 && prevlastChildEl4.childElementCount >= 3)) && lastChildEl.childElementCount == 1) {
+      if (listOfNumberNeedPlay[9].isPlay == 1) {
+        handlerSendTele(`Danh x1 ${num} ${numberTime}`)
+      }
+      console.log(`Danh x1 ${num} ${numberTime}`);
+      
+      if (listOfNumberNeedPlay[10].isPlay == 1) {
+        handlerSendAuto(num, `${number >= 5 ? 'tai' : 'xiu'}`, 1000)
+      }
 
-  // } else if (lastChildEl.childElementCount == 1 && ((prevlastChildEl1.childElementCount == 4 &&
-  //   prevlastChildEl2.childElementCount == 4) || (prevlastChildEl1.childElementCount == 3 &&
-  //     prevlastChildEl2.childElementCount == 3))) {
-  //   console.log(`Danh ${num} nay`)
-  // } else if (lastChildEl.childElementCount == 2 && ((prevlastChildEl1.childElementCount == 4 &&
-  //   prevlastChildEl2.childElementCount == 4) || (prevlastChildEl1.childElementCount == 3 &&
-  //     prevlastChildEl2.childElementCount == 3))) {
-  //   totalMoneyNum4 = totalMoneyNum4 + 1
-  //   console.log(`Total ${num}: `, totalMoneyNum4)
-  // } else if (lastChildEl.childElementCount == 2 && prevlastChildEl1.childElementCount == 1
-  //   && ((prevlastChildEl2.childElementCount == 4 &&
-  //     prevlastChildEl3.childElementCount == 4) || (prevlastChildEl3.childElementCount == 3 &&
-  //       prevlastChildEl2.childElementCount == 3))) {
-  //   totalMoneyNum4 = totalMoneyNum4 + 2
-  //   console.log(`Total ${num}: `, totalMoneyNum4)
-  // } else if (lastChildEl.childElementCount == 2 && prevlastChildEl1.childElementCount == 1
-  //   && prevlastChildEl2.childElementCount == 1 && ((prevlastChildEl3.childElementCount == 4 &&
-  //     prevlastChildEl4.childElementCount == 4) || (prevlastChildEl4.childElementCount == 3 &&
-  //       prevlastChildEl3.childElementCount == 3))) {
-  //   totalMoneyNum4 = totalMoneyNum4 + 4
-  //   console.log(`Total ${num}: `, totalMoneyNum4)
-  // } else if (lastChildEl.childElementCount == 2 && prevlastChildEl1.childElementCount == 1
-  //   && prevlastChildEl2.childElementCount == 1 && prevlastChildEl3.childElementCount == 1 && ((prevlastChildEl4.childElementCount == 4 &&
-  //     prevlastChildEl5.childElementCount == 4) || (prevlastChildEl5.childElementCount == 3 &&
-  //       prevlastChildEl4.childElementCount == 3))) {
-  //   totalMoneyNum4 = totalMoneyNum4 + 8
-  //   console.log(`Total ${num}: `, totalMoneyNum4)
-  // } else if (lastChildEl.childElementCount == 1 && prevlastChildEl1.childElementCount == 1
-  //   && prevlastChildEl2.childElementCount == 1 && prevlastChildEl3.childElementCount == 1 && prevlastChildEl4.childElementCount == 1 && ((prevlastChildEl5.childElementCount == 4 &&
-  //     prevlastChildEl6.childElementCount == 4) || (prevlastChildEl6.childElementCount == 3 &&
-  //       prevlastChildEl5.childElementCount == 3))) {
-  //   totalMoneyNum4 = totalMoneyNum4 - 32
-  //   console.log(`Total ${numberTime} ${num}: `, totalMoneyNum4)
-  //   console.log(`${prevlastChildEl5.childElementCount} ${prevlastChildEl6.childElementCount}`)
-    
-  // }
+    } else if (((prevlastChildEl2.childElementCount == 1 && prevlastChildEl3.childElementCount == 2 && prevlastChildEl4.childElementCount == 3 && prevlastChildEl5.childElementCount >= 3) ||
+      (prevlastChildEl2.childElementCount == 3 && prevlastChildEl3.childElementCount == 2 && prevlastChildEl4.childElementCount == 1 && prevlastChildEl5.childElementCount >= 3)) && lastChildEl.childElementCount == 2
+      && prevlastChildEl1.childElementCount == 1) {
+      totalMoneyNum8 = totalMoneyNum8 + 2
+      console.log(`Thang ${convertNumberToTime(numberTime)} Total ${num}: `, totalMoneyNum8)
+      if (listOfNumberNeedPlay[9].isPlay == 1) handlerSendTele(`Thang ${convertNumberToTime(numberTime)} Total ${num}:  ${totalMoneyNum8}`)
+
+      lastChildEl.lastChild.classList.add('highlight-win')
+    } else if (((prevlastChildEl2.childElementCount == 1 && prevlastChildEl3.childElementCount == 2 && prevlastChildEl4.childElementCount == 3 && prevlastChildEl5.childElementCount >= 3) ||
+      (prevlastChildEl2.childElementCount == 3 && prevlastChildEl3.childElementCount == 2 && prevlastChildEl4.childElementCount == 1 && prevlastChildEl5.childElementCount >= 3)) && lastChildEl.childElementCount == 1
+      && prevlastChildEl1.childElementCount == 1) {
+      if (listOfNumberNeedPlay[9].isPlay == 1) {
+        handlerSendTele(`Danh x3 ${num} ${numberTime}`)
+      }
+      console.log(`Danh x3 ${num} ${numberTime}`);
+
+      if (listOfNumberNeedPlay[10].isPlay == 1) {
+        handlerSendAuto(num, `${number >= 5 ? 'tai' : 'xiu'}`, 3000)
+      }
+
+    } else if (((prevlastChildEl3.childElementCount == 1 && prevlastChildEl4.childElementCount == 2 && prevlastChildEl5.childElementCount == 3 && prevlastChildEl6.childElementCount >= 3) ||
+      (prevlastChildEl3.childElementCount == 3 && prevlastChildEl4.childElementCount == 2 && prevlastChildEl5.childElementCount == 1 && prevlastChildEl6.childElementCount >= 3)) && lastChildEl.childElementCount == 2
+      && prevlastChildEl2.childElementCount == 1 && prevlastChildEl1.childElementCount == 1) {
+      totalMoneyNum8 = totalMoneyNum8 + 4
+      console.log(`Thang ${convertNumberToTime(numberTime)} Total ${num}: `, totalMoneyNum8)
+      if (listOfNumberNeedPlay[9].isPlay == 1) handlerSendTele(`Thang ${convertNumberToTime(numberTime)} Total ${num}:  ${totalMoneyNum8}`)
+
+      lastChildEl.lastChild.classList.add('highlight-win')
+    } else if (((prevlastChildEl3.childElementCount == 1 && prevlastChildEl4.childElementCount == 2 && prevlastChildEl5.childElementCount == 3 && prevlastChildEl6.childElementCount >= 3) ||
+      (prevlastChildEl3.childElementCount == 3 && prevlastChildEl4.childElementCount == 2 && prevlastChildEl5.childElementCount == 1 && prevlastChildEl6.childElementCount >= 3)) && lastChildEl.childElementCount == 1
+      && prevlastChildEl2.childElementCount == 1 && prevlastChildEl1.childElementCount == 1) {
+      if (listOfNumberNeedPlay[9].isPlay == 1) {
+        handlerSendTele(`Danh x8 ${num} ${numberTime}`)
+      }
+      console.log(`Danh x8 ${num} ${numberTime}`);
+
+      if (listOfNumberNeedPlay[10].isPlay == 1) {
+        handlerSendAuto(num, `${number >= 5 ? 'tai' : 'xiu'}`, 8000)
+      }
+
+    } else if (((prevlastChildEl4.childElementCount == 1 && prevlastChildEl5.childElementCount == 2 && prevlastChildEl6.childElementCount == 3 && prevlastChildEl7.childElementCount >= 3) ||
+      (prevlastChildEl4.childElementCount == 3 && prevlastChildEl5.childElementCount == 2 && prevlastChildEl6.childElementCount == 1 && prevlastChildEl7.childElementCount >= 3)) && lastChildEl.childElementCount == 2
+      && prevlastChildEl2.childElementCount == 1 && prevlastChildEl1.childElementCount == 1
+      && prevlastChildEl3.childElementCount == 1) {
+      totalMoneyNum8 = totalMoneyNum8 + 8
+      console.log(`Thang ${convertNumberToTime(numberTime)} Total ${num}: `, totalMoneyNum8)
+      if (listOfNumberNeedPlay[9].isPlay == 1) if (listOfNumberNeedPlay[9].isPlay == 1) handlerSendTele(`Thang ${convertNumberToTime(numberTime)} Total ${num}:  ${totalMoneyNum8}`)
+
+      lastChildEl.lastChild.classList.add('highlight-win')
+    } else if (((prevlastChildEl4.childElementCount == 1 && prevlastChildEl5.childElementCount == 2 && prevlastChildEl6.childElementCount == 3 && prevlastChildEl7.childElementCount >= 3) ||
+      (prevlastChildEl4.childElementCount == 3 && prevlastChildEl5.childElementCount == 2 && prevlastChildEl6.childElementCount == 1 && prevlastChildEl7.childElementCount >= 3)) && lastChildEl.childElementCount == 1
+      && prevlastChildEl2.childElementCount == 1 && prevlastChildEl1.childElementCount == 1
+      && prevlastChildEl3.childElementCount == 1) {
+      if (listOfNumberNeedPlay[9].isPlay == 1) {
+        handlerSendTele(`Danh x20 ${num} ${numberTime}`)
+      }
+      console.log(`Danh x20 ${num} ${numberTime}`);
+
+      if (listOfNumberNeedPlay[10].isPlay == 1) {
+        handlerSendAuto(num, `${number >= 5 ? 'tai' : 'xiu'}`, 20000)
+      }
+    } else if (((prevlastChildEl5.childElementCount == 1 && prevlastChildEl6.childElementCount == 2 && prevlastChildEl7.childElementCount == 3 && prevlastChildEl8.childElementCount >= 3) ||
+      (prevlastChildEl5.childElementCount == 3 && prevlastChildEl6.childElementCount == 2 && prevlastChildEl7.childElementCount == 1 && prevlastChildEl8.childElementCount >= 3)) && lastChildEl.childElementCount == 2
+      && prevlastChildEl2.childElementCount == 1 && prevlastChildEl1.childElementCount == 1
+      && prevlastChildEl3.childElementCount == 1 && prevlastChildEl4.childElementCount == 1) {
+
+      totalMoneyNum8 = totalMoneyNum8 + 8
+      console.log(`Thang ${convertNumberToTime(numberTime)} Total ${num}: `, totalMoneyNum8)
+      if (listOfNumberNeedPlay[9].isPlay == 1) handlerSendTele(`Thang ${convertNumberToTime(numberTime)} Total ${num}:  ${totalMoneyNum8}`)
+      lastChildEl.lastChild.classList.add('highlight-win')
+
+
+    } else if (((prevlastChildEl5.childElementCount == 1 && prevlastChildEl6.childElementCount == 2 && prevlastChildEl7.childElementCount == 3 && prevlastChildEl8.childElementCount >= 3) ||
+      (prevlastChildEl5.childElementCount == 3 && prevlastChildEl6.childElementCount == 2 && prevlastChildEl7.childElementCount == 1 && prevlastChildEl8.childElementCount >= 3)) && lastChildEl.childElementCount == 1
+      && prevlastChildEl2.childElementCount == 1 && prevlastChildEl1.childElementCount == 1
+      && prevlastChildEl3.childElementCount == 1 && prevlastChildEl4.childElementCount == 1) {
+
+      if (listOfNumberNeedPlay[9].isPlay == 1) {
+        handlerSendTele(`Danh x40 ${num} ${numberTime}`)
+      }
+      console.log(`Danh x40 ${num} ${numberTime}`);
+
+      if (listOfNumberNeedPlay[10].isPlay == 1) {
+        handlerSendAuto(num, `${number >= 5 ? 'tai' : 'xiu'}`, 40000)
+      }
+
+    } else if (((prevlastChildEl6.childElementCount == 1 && prevlastChildEl7.childElementCount == 2 && prevlastChildEl8.childElementCount == 3 && prevlastChildEl9.childElementCount >= 3) ||
+      (prevlastChildEl6.childElementCount == 3 && prevlastChildEl7.childElementCount == 2 && prevlastChildEl8.childElementCount == 1 && prevlastChildEl9.childElementCount >= 3)) && lastChildEl.childElementCount == 1
+      && prevlastChildEl2.childElementCount == 1 && prevlastChildEl5.childElementCount == 1 && prevlastChildEl1.childElementCount == 1
+      && prevlastChildEl3.childElementCount == 1 && prevlastChildEl4.childElementCount == 1) {
+
+      totalMoneyNum8 = totalMoneyNum8 - 72
+      console.log(`Thang ${convertNumberToTime(numberTime)} Total ${num}: `, totalMoneyNum8)
+      if (listOfNumberNeedPlay[9].isPlay == 1) handlerSendTele(`Thang ${convertNumberToTime(numberTime)} Total ${num}:  ${totalMoneyNum8}`)
+      lastChildEl.lastChild.classList.add('highlight-lose')
+
+
+    }
+  }
+}
+
+
+
+// const handleTxThan8 = (listOfTX, num) => {
+//   if (listOfTX.childElementCount > 11) {
+//     const lastChildEl = listOfTX.lastChild
+//     const prevlastChildEl1 = lastChildEl.previousElementSibling
+//     const prevlastChildEl2 = prevlastChildEl1.previousElementSibling
+//     const prevlastChildEl3 = prevlastChildEl2.previousElementSibling
+//     const prevlastChildEl4 = prevlastChildEl3.previousElementSibling
+//     const prevlastChildEl5 = prevlastChildEl4.previousElementSibling
+//     const prevlastChildEl6 = prevlastChildEl5.previousElementSibling
+//     const prevlastChildEl7 = prevlastChildEl6.previousElementSibling
+//     const prevlastChildEl8 = prevlastChildEl7.previousElementSibling
+//     const prevlastChildEl9 = prevlastChildEl8.previousElementSibling
+
+//     if (
+//       (lastChildEl.childElementCount == 3 && prevlastChildEl1.childElementCount == 2 && prevlastChildEl2.childElementCount == 1 && prevlastChildEl3.childElementCount >= 3)) {
+//       console.log('zo danh may ', num);
+//       audio.play();
+//       // handlerSendTele(`Zo danh may ${num} ${numberTime}`)
+
+//     } else if ((
+//       (prevlastChildEl1.childElementCount == 3 && prevlastChildEl2.childElementCount == 2 && prevlastChildEl3.childElementCount == 1 && prevlastChildEl4.childElementCount >= 3)) && lastChildEl.childElementCount == 2) {
+//       totalMoneyNum8 = totalMoneyNum8 + 1
+//       console.log(`Thang ${convertNumberToTime(numberTime)} Total ${num}: `, totalMoneyNum8)
+//       // handlerSendTele(`Thang ${convertNumberToTime(numberTime)} Total ${num}:  ${totalMoneyNum8}`)
+//       lastChildEl.lastChild.classList.add('highlight-win')
+
+
+
+//     } else if ((
+//       (prevlastChildEl2.childElementCount == 3 && prevlastChildEl3.childElementCount == 2 && prevlastChildEl4.childElementCount == 1 && prevlastChildEl5.childElementCount >= 3)) && lastChildEl.childElementCount == 2
+//       && prevlastChildEl1.childElementCount == 1) {
+//       totalMoneyNum8 = totalMoneyNum8 + 2
+//       console.log(`Thang ${convertNumberToTime(numberTime)} Total ${num}: `, totalMoneyNum8)
+//       // handlerSendTele(`Thang ${convertNumberToTime(numberTime)} Total ${num}:  ${totalMoneyNum8}`)
+
+//       lastChildEl.lastChild.classList.add('highlight-win')
+//     } else if ((
+//       (prevlastChildEl3.childElementCount == 3 && prevlastChildEl4.childElementCount == 2 && prevlastChildEl5.childElementCount == 1 && prevlastChildEl6.childElementCount >= 3)) && lastChildEl.childElementCount == 2
+//       && prevlastChildEl2.childElementCount == 1 && prevlastChildEl1.childElementCount == 1) {
+//       totalMoneyNum8 = totalMoneyNum8 + 4
+//       console.log(`Thang ${convertNumberToTime(numberTime)} Total ${num}: `, totalMoneyNum8)
+//       //  handlerSendTele(`Thang ${convertNumberToTime(numberTime)} Total ${num}:  ${totalMoneyNum8}`)
+
+//       lastChildEl.lastChild.classList.add('highlight-win')
+//     } else if ((
+//       (prevlastChildEl4.childElementCount == 3 && prevlastChildEl5.childElementCount == 2 && prevlastChildEl6.childElementCount == 1 && prevlastChildEl7.childElementCount >= 3)) && lastChildEl.childElementCount == 2
+//       && prevlastChildEl2.childElementCount == 1 && prevlastChildEl1.childElementCount == 1
+//       && prevlastChildEl3.childElementCount == 1) {
+//       totalMoneyNum8 = totalMoneyNum8 + 6
+//       console.log(`Thang ${convertNumberToTime(numberTime)} Total ${num}: `, totalMoneyNum8)
+//       // handlerSendTele(`Thang ${convertNumberToTime(numberTime)} Total ${num}:  ${totalMoneyNum8}`)
+
+//       lastChildEl.lastChild.classList.add('highlight-win')
+//     } else if ((
+//       (prevlastChildEl5.childElementCount == 3 && prevlastChildEl6.childElementCount == 2 && prevlastChildEl7.childElementCount == 1 && prevlastChildEl8.childElementCount >= 3)) && lastChildEl.childElementCount == 1
+//       && prevlastChildEl2.childElementCount == 1 && prevlastChildEl1.childElementCount == 1
+//       && prevlastChildEl3.childElementCount == 1 && prevlastChildEl4.childElementCount == 1) {
+
+//       totalMoneyNum8 = totalMoneyNum8 - 32
+//       console.log(`Thang ${convertNumberToTime(numberTime)} Total ${num}: `, totalMoneyNum8)
+//       // handlerSendTele(`Thang ${convertNumberToTime(numberTime)} Total ${num}:  ${totalMoneyNum8}`)
+//       lastChildEl.lastChild.classList.add('highlight-lose')
+
+
+//     }
+//   }
+// }
+
+
+// const hanldeWithTX = (listOfTX, num) => {
+//   if (listOfTX.childElementCount > 12) {
+//     const lastChildEl = listOfTX.lastChild
+//     const prevlastChildEl1 = lastChildEl.previousElementSibling
+//     const prevlastChildEl2 = prevlastChildEl1.previousElementSibling
+//     const prevlastChildEl3 = prevlastChildEl2.previousElementSibling
+//     const prevlastChildEl4 = prevlastChildEl3.previousElementSibling
+//     const prevlastChildEl5 = prevlastChildEl4.previousElementSibling
+//     const prevlastChildEl6 = prevlastChildEl5.previousElementSibling
+//     const prevlastChildEl7 = prevlastChildEl6.previousElementSibling
+//     const prevlastChildEl8 = prevlastChildEl7.previousElementSibling
+//     const prevlastChildEl9 = prevlastChildEl8.previousElementSibling
+//     const prevlastChildEl10 = prevlastChildEl9.previousElementSibling
+//     const prevlastChildEl11 = prevlastChildEl10.previousElementSibling
+
+
+//     {
+//       if (lastChildEl.childElementCount == 2 && prevlastChildEl1.childElementCount == 1 &&
+//         prevlastChildEl2.childElementCount == 1 && prevlastChildEl3.childElementCount == 1 &&
+//         prevlastChildEl4.childElementCount == 1 && prevlastChildEl5.childElementCount >= 2 &&
+//         prevlastChildEl6.childElementCount == 1 && prevlastChildEl7.childElementCount == 1 &&
+//         prevlastChildEl8.childElementCount == 1 && prevlastChildEl9.childElementCount == 1 &&
+//         prevlastChildEl10.childElementCount > 1) {
+//         totalMoneyNum4 = totalMoneyNum4 + 8
+//         console.log(`Thang ${convertNumberToTime(numberTime)} Total ${num}: `, totalMoneyNum4)
+//         lastChildEl.lastChild.classList.add('highlight-win')
+//       }
+//       else if (lastChildEl.childElementCount == 2 && prevlastChildEl1.childElementCount >= 2 &&
+//         prevlastChildEl2.childElementCount == 1 && prevlastChildEl3.childElementCount == 1 &&
+//         prevlastChildEl4.childElementCount == 1 && prevlastChildEl5.childElementCount == 1 &&
+//         prevlastChildEl6.childElementCount > 1) {
+//         totalMoneyNum4 = totalMoneyNum4 + 1
+//         console.log(`Thang ${convertNumberToTime(numberTime)} Total ${num}: `, totalMoneyNum4)
+//         lastChildEl.lastChild.classList.add('highlight-win')
+
+
+//       } else if (lastChildEl.childElementCount == 2 && prevlastChildEl1.childElementCount == 1 &&
+//         prevlastChildEl2.childElementCount >= 2 &&
+//         prevlastChildEl3.childElementCount == 1 && prevlastChildEl4.childElementCount == 1 &&
+//         prevlastChildEl5.childElementCount == 1 && prevlastChildEl6.childElementCount == 1 &&
+//         prevlastChildEl7.childElementCount > 1) {
+//         totalMoneyNum4 = totalMoneyNum4 + 2
+//         console.log(`Thang ${convertNumberToTime(numberTime)} Total ${num}: `, totalMoneyNum4)
+//         lastChildEl.lastChild.classList.add('highlight-win')
+
+//       } else if (lastChildEl.childElementCount == 2 && prevlastChildEl1.childElementCount == 1 &&
+//         prevlastChildEl2.childElementCount == 1 &&
+//         prevlastChildEl3.childElementCount >= 2 &&
+//         prevlastChildEl4.childElementCount == 1 && prevlastChildEl5.childElementCount == 1 &&
+//         prevlastChildEl6.childElementCount == 1 && prevlastChildEl7.childElementCount == 1 &&
+//         prevlastChildEl8.childElementCount > 1) {
+//         totalMoneyNum4 = totalMoneyNum4 + 4
+//         console.log(`Thang ${convertNumberToTime(numberTime)} Total ${num}: `, totalMoneyNum4)
+//         lastChildEl.lastChild.classList.add('highlight-win')
+
+//       } else if (lastChildEl.childElementCount == 2 && prevlastChildEl1.childElementCount == 1 &&
+//         prevlastChildEl2.childElementCount == 1 && prevlastChildEl3.childElementCount == 1 &&
+//         prevlastChildEl4.childElementCount >= 2 &&
+//         prevlastChildEl5.childElementCount == 1 && prevlastChildEl6.childElementCount == 1 &&
+//         prevlastChildEl7.childElementCount == 1 && prevlastChildEl8.childElementCount == 1 &&
+//         prevlastChildEl9.childElementCount > 1) {
+//         totalMoneyNum4 = totalMoneyNum4 + 8
+//         console.log(`Thang ${convertNumberToTime(numberTime)} Total ${num}: `, totalMoneyNum4)
+//         lastChildEl.lastChild.classList.add('highlight-win')
+
+//       } else if (lastChildEl.childElementCount == 1 && prevlastChildEl1.childElementCount == 1 &&
+//         prevlastChildEl2.childElementCount == 1 && prevlastChildEl3.childElementCount == 1 &&
+//         prevlastChildEl4.childElementCount == 1 && prevlastChildEl5.childElementCount == 1 &&
+//         prevlastChildEl6.childElementCount >= 2 &&
+//         prevlastChildEl7.childElementCount == 1 && prevlastChildEl8.childElementCount == 1 &&
+//         prevlastChildEl9.childElementCount == 1 && prevlastChildEl10.childElementCount == 1 &&
+//         prevlastChildEl11.childElementCount > 1) {
+//         totalMoneyNum4 = totalMoneyNum4 - 72
+//         console.log(`Thua ${convertNumberToTime(numberTime)} Total ${num}: `, totalMoneyNum4)
+//         lastChildEl.lastChild.classList.add('highlight-lose')
+
+//       }
+//       else if (lastChildEl.childElementCount == 2 && prevlastChildEl1.childElementCount == 1 &&
+//         prevlastChildEl2.childElementCount == 1 && prevlastChildEl3.childElementCount == 1 &&
+//         prevlastChildEl4.childElementCount == 1 && prevlastChildEl5.childElementCount > 1) {
+//         console.log('zo danh may ', num);
+//         audio.play();
+
+//       }
+
+
+
+//     }
+
+
+//   }
+
+
+// }
+
+const hanldeWithTX = (listOfTX, num) => {
+  if (listOfTX.childElementCount > 12) {
+    const lastChildEl = listOfTX.lastChild
+    const prevlastChildEl1 = lastChildEl.previousElementSibling
+    const prevlastChildEl2 = prevlastChildEl1.previousElementSibling
+    const prevlastChildEl3 = prevlastChildEl2.previousElementSibling
+    const prevlastChildEl4 = prevlastChildEl3.previousElementSibling
+    const prevlastChildEl5 = prevlastChildEl4.previousElementSibling
+    const prevlastChildEl6 = prevlastChildEl5.previousElementSibling
+    const prevlastChildEl7 = prevlastChildEl6.previousElementSibling
+    const prevlastChildEl8 = prevlastChildEl7.previousElementSibling
+    const prevlastChildEl9 = prevlastChildEl8.previousElementSibling
+    const prevlastChildEl10 = prevlastChildEl9.previousElementSibling
+    const prevlastChildEl11 = prevlastChildEl10.previousElementSibling
+
+
+    {
+      if (lastChildEl.childElementCount == 1 && prevlastChildEl1.childElementCount == 1 &&
+        prevlastChildEl2.childElementCount == 1 && prevlastChildEl3.childElementCount == 1 &&
+        prevlastChildEl4.childElementCount == 1 && prevlastChildEl5.childElementCount == 1 &&
+        prevlastChildEl6.childElementCount == 1) {
+        console.log('Tai xiu lien tiep danh dc ne', num);
+        switch (num) {
+          case 'so 1':
+            isPlay1 = true
+            break;
+          case 'so 2':
+            isPlay2 = true
+            break;
+          case 'so 3':
+            isPlay3 = true
+            break;
+          case 'so 4':
+            isPlay4 = true
+            break;
+          case 'so 5':
+            isPlay5 = true
+            break;
+          default:
+            break;
+        }
+        prevlastChildEl1.lastChild.classList.add('highlight-win')
+        prevlastChildEl2.lastChild.classList.add('highlight-win')
+        prevlastChildEl3.lastChild.classList.add('highlight-win')
+        prevlastChildEl4.lastChild.classList.add('highlight-win')
+        prevlastChildEl5.lastChild.classList.add('highlight-win')
+        prevlastChildEl6.lastChild.classList.add('highlight-win')
+
+
+      }
+
+
+
+    }
+
 
   }
 
 
 }
+
 
 // event in apps
 
@@ -416,34 +890,140 @@ hiddenInput.addEventListener("click", () => {
   wrapTitle.classList.add("hidden");
 });
 
+getDatas500.addEventListener("click", async () => {
+  let datas = await handleGetData('http://localhost:3002/api/datas500')
+  handleRenderMultiData(datas)
+});
+
+getDatas1000.addEventListener("click", async () => {
+  let datas = await handleGetData('http://localhost:3002/api/datas1000')
+  handleRenderMultiData(datas)
+});
+
+getDatas2000.addEventListener("click", async () => {
+  let datas = await handleGetData('http://localhost:3002/api/datas2000')
+  handleRenderMultiData(datas)
+});
+
+deleteData.addEventListener("click", async () => {
+  let datas = await handleGetData('http://localhost:3002/keep-last-1000')
+  console.log(datas)
+
+  if (confirm("Bạn có chắc chắn muốn xóa không?")) {
+    let datas = await handleGetData('http://localhost:3002/keep-last-1000')
+    console.log(datas)
+  } else {
+    console.log("Đã hủy xóa.");
+  }
+});
+
+startPlay.addEventListener("click", () => {
+  startPlaying = !startPlaying
+  totalNumberNeedPlay = 0
+})
+
+
 let isGettting = false
 let idInterval
 
 const worker = new Worker('worker.js')
 
+const handleCalculatorNumber4 = (num1, num2, num3, num4, num5) => {
+  if (tamNum1 == -1) {
+    tamNum1 = num1
+    tamNum2 = num2
+    tamNum3 = num3
+    tamNum4 = num4
+    tamNum5 = num5
+  } else {
+
+    let tempArray = [tamNum1, tamNum2, tamNum3, tamNum4, tamNum5]
+    const mangUniq = [...new Set(tempArray)];
+    let result;
+
+
+    // console.log('Mang so truoc do: ', mangUniq)
+    // console.log('Mang so hien tai: ', [num1, num2, num3, num4, num5])
+
+    if (mangUniq.length == 4) {
+      if (mangUniq.includes(num4)) {
+        result = false;
+        listOfNumber4.push(0)
+
+      } else {
+        result = true;
+        listOfNumber4.push(1)
+
+      }
+
+      // console.log('So 4: ', num4);
+
+
+      if (result) {
+        totalOfNumber4 = totalOfNumber4 + mangUniq.length
+        // console.log('Thang ${numberTime} total so 4: ', totalOfNumber4);
+      } else {
+        totalOfNumber4 = totalOfNumber4 - (10 - mangUniq.length)
+        // console.log('Thua total so 4: ', totalOfNumber4);
+      }
+    } else if (mangUniq.length == 5) {
+      if (mangUniq.includes(num4)) {
+        result = true;
+        listOfNumber5.push(1)
+      } else {
+        result = false;
+        listOfNumber5.push(0)
+      }
+
+      // console.log('So 4: ', num4);
+
+
+      if (result) {
+        totalOfNumber5 = totalOfNumber5 + mangUniq.length
+        // console.log('Thang total so 5: ', totalOfNumber5);
+      } else {
+        totalOfNumber5 = totalOfNumber5 - (10 - mangUniq.length)
+        // console.log('Thua total so 5: ', totalOfNumber5);
+      }
+
+      // addNewData(numberTime, totalOfNumber5)
+
+    }
+
+
+    tamNum1 = num1
+    tamNum2 = num2
+    tamNum3 = num3
+    tamNum4 = num4
+    tamNum5 = num5
+  }
+
+}
+
+// neu danh sach da trung lon hon 7 thi khi trong vong 1h co 2 so trung thi se danh vao gio sau
 const handleCalculatorNumber = (listNumberNeedCal, name) => {
   if (listNumberNeedCal.length > 7) {
-    console.log(name)
+    // console.log(name)
     let lent = listNumberNeedCal.length
     if (Math.floor(listNumberNeedCal[lent - 2].id % 10000 / 80) == Math.floor(listNumberNeedCal[lent - 3].id % 10000 / 80) &&
       Math.floor(listNumberNeedCal[lent - 1].id % 10000 / 80) != Math.floor(listNumberNeedCal[lent - 2].id % 10000 / 80)) {
-      console.log('Da zo')
+      // console.log('Da zo')
       if (Math.floor(listNumberNeedCal[lent - 2].id % 10000 / 80) + 1 == Math.floor(listNumberNeedCal[lent - 1].id % 10000 / 80)) {
-        console.log('Da zo trung');
+        // console.log('Da zo trung');
 
         totalListSameNumber = totalListSameNumber + (99 - Math.floor((listNumberNeedCal[lent - 1].id % 10000 / 80 - Math.floor(listNumberNeedCal[lent - 1].id % 10000 / 80)) * 80))
-        console.log(`${totalListSameNumber} | ${listNumberNeedCal[lent - 1].id} || ${listNumberNeedCal[lent - 2].id}`)
+        // console.log(`${totalListSameNumber} | ${listNumberNeedCal[lent - 1].id} || ${listNumberNeedCal[lent - 2].id}`)
       } else if (Math.floor(listNumberNeedCal[lent - 2].id % 10000 / 80) + 2 == Math.floor(listNumberNeedCal[lent - 1].id % 10000 / 80)) {
-        console.log('Da zo trung 2');
+        // console.log('Da zo trung 2');
 
         totalListSameNumber = totalListSameNumber + (130 - Math.floor((listNumberNeedCal[lent - 1].id % 10000 / 80 - Math.floor(listNumberNeedCal[lent - 1].id % 10000 / 80)) * 80 - 70) * 2)
-        console.log(`${totalListSameNumber} | ${listNumberNeedCal[lent - 1].id} || ${listNumberNeedCal[lent - 2].id}`)
+        // console.log(`${totalListSameNumber} | ${listNumberNeedCal[lent - 1].id} || ${listNumberNeedCal[lent - 2].id}`)
       }
 
       else {
-        console.log('Da zo xit')
+        // console.log('Da zo xit')
         totalListSameNumber = totalListSameNumber - 210
-        console.log(`${totalListSameNumber} | ${listNumberNeedCal[lent - 1].id}`)
+        // console.log(`${totalListSameNumber} | ${listNumberNeedCal[lent - 1].id}`)
 
       }
     }
@@ -452,7 +1032,61 @@ const handleCalculatorNumber = (listNumberNeedCal, name) => {
 }
 
 
-let prevTitle = '0'
+// neu trong vong 1h co lon hon 2 so trung thi se danh vao 2h tiep theo
+const checkIsPlayThree = (listNumberNeedCal, name) => {
+  let lent = listNumberNeedCal.length
+  if (lent > 10) {
+
+    //  dieu kien de khi trong 1h co 3 so trung thi 2h tiep theo se bet
+    // if (returnTime(listNumberNeedCal[lent - 1].id) == returnTime(listNumberNeedCal[lent - 2].id) &&
+    //   returnTime(listNumberNeedCal[lent - 2].id) == returnTime(listNumberNeedCal[lent - 3].id)){
+
+    // // dieu kien khi trong 1h co 2 so trung nhau va danh sach danh phai co it nhat 7 so da trung
+    //      if (returnTime(listNumberNeedCal[lent - 1].id) == returnTime(listNumberNeedCal[lent - 2].id) &&
+    //       listNumberNeedCal.length > 7){
+    // dieu kien khi trong 1h co chi co 1 so da ra va danh sach danh phai co it nhat 7 so da trung
+    if (numberTime % 10000 == 960) {
+
+
+
+
+      // console.log(`${name} - so cuoi: ${listNumberNeedCal[lent - 1].id} so gan cuoi: ${listNumberNeedCal[lent - 2].id} so gan cuoi: ${listNumberNeedCal[lent - 3].id}`)
+      switch (name) {
+        case 'Same number':
+          listOfCorrectThree[0].isPlay = +returnTime(listNumberNeedCal[lent - 1].id) + 1
+          break;
+        case 'Less one':
+          listOfCorrectThree[1].isPlay = +returnTime(listNumberNeedCal[lent - 1].id) + 1
+          break;
+        case 'Less two':
+          listOfCorrectThree[2].isPlay = +returnTime(listNumberNeedCal[lent - 1].id) + 1
+          break;
+        case 'Less ten':
+          listOfCorrectThree[3].isPlay = +returnTime(listNumberNeedCal[lent - 1].id) + 1
+          break;
+        case 'Than one':
+          listOfCorrectThree[4].isPlay = +returnTime(listNumberNeedCal[lent - 1].id) + 1
+          break;
+        case 'Than two':
+          listOfCorrectThree[5].isPlay = +returnTime(listNumberNeedCal[lent - 1].id) + 1
+          break;
+        case 'Than ten':
+          listOfCorrectThree[6].isPlay = +returnTime(listNumberNeedCal[lent - 1].id) + 1
+          break;
+        case 'Reverse number':
+          listOfCorrectThree[7].isPlay = +returnTime(listNumberNeedCal[lent - 1].id) + 1
+          break;
+
+        default:
+          break;
+      }
+    }
+
+
+  }
+
+}
+
 
 const handleRenderData = (event) => {
   const data = event.data.result;
@@ -464,6 +1098,9 @@ const handleRenderData = (event) => {
     let num3 = data[0].number.split('')[2]
     let num4 = data[0].number.split('')[3]
     let num5 = data[0].number.split('')[4]
+
+    handleCalculatorNumber4(num1, num2, num3, num4, num5)
+
     mainFn(num, data[0].title)
     getListTaiXiu1(num1)
     getListTaiXiu2(num2)
@@ -472,6 +1109,49 @@ const handleRenderData = (event) => {
     getListTaiXiu5(num5)
     number.value = num
     // console.log(data[0].title)
+  }
+}
+
+
+
+
+const handleCheckIsCorrect = () => {
+  if (true) {
+    if (moneyLargeNumber < moneyPreSentNumber) {
+      moneyLargeNumber = moneyPreSentNumber
+      moneyLargeNumberEl.textContent = moneyLargeNumber
+    }
+
+    if (tempLargeIndex < tempIndex) {
+      tempLargeIndex = tempIndex
+      indexLargeTempEl.textContent = tempLargeIndex
+    }
+
+    listTempIndex.push(tempIndex)
+    // console.log('list Temp Index: ', listTempIndex)
+
+    listIndexNumberMoneyEl.textContent = listTempIndex.join(' | ')
+
+    if (tempIndex < 4) moneyWinlosNumber = moneyWinlosNumber + (99 * tempIndex) - (numbersNeedPlay.length * tempIndex)
+    moneyPreSentNumber = 0
+    tempIndex = 1
+    indexTempEl.textContent = tempIndex
+    moneyPreSentNumberEl.textContent = moneyPreSentNumber
+    moneyWinlosNumberEl.textContent = moneyWinlosNumber
+
+  } else {
+    if (tempIndex < 4) {
+      if (tempIndex * 70 < moneyPreSentNumber) {
+        tempIndex = tempIndex + 1
+        indexTempEl.textContent = tempIndex
+      }
+
+      moneyPreSentNumber = moneyPreSentNumber + (numbersNeedPlay.length * tempIndex)
+      moneyWinlosNumber = moneyWinlosNumber - (numbersNeedPlay.length * tempIndex)
+
+      moneyWinlosNumberEl.textContent = moneyWinlosNumber
+      moneyPreSentNumberEl.textContent = moneyPreSentNumber
+    }
   }
 }
 
@@ -505,6 +1185,8 @@ const mainFn = (num1, title = '') => {
   // }else{
   // }
   localStorage.setItem("allNumbers", allNumbers);
+
+
 
   if (allNumbers.length > 12) {
     if (
@@ -556,13 +1238,13 @@ const mainFn = (num1, title = '') => {
         itemMoney.scrollIntoView({ behavior: 'smooth', block: 'center' })
 
       } else {
-        if (tempTotalNumberRepeat != 0 && numberTime % 1000 > 600){
-          if (totalNumberRepeat - tempTotalNumberRepeat > 150){
+        if (tempTotalNumberRepeat != 0 && numberTime % 1000 > 600) {
+          if (totalNumberRepeat - tempTotalNumberRepeat > 150) {
             totalRealNumberReapeat = totalRealNumberReapeat + 150
-            console.log("So tien da thang khi danh so trung nhau cua so 1 va so 10 150: ", totalRealNumberReapeat)
-          }else{
+            // console.log("So tien da thang khi danh so trung nhau cua so 1 va so 10 150: ", totalRealNumberReapeat)
+          } else {
             totalRealNumberReapeat = totalRealNumberReapeat - (152 - (totalNumberRepeat - tempTotalNumberRepeat))
-            console.log("So tien da thua khi danh so trung nhau cua so 1 va so 10 150: ", totalRealNumberReapeat)
+            // console.log("So tien da thua khi danh so trung nhau cua so 1 va so 10 150: ", totalRealNumberReapeat)
           }
           // if (totalNumberRepeat - tempTotalNumberRepeat > 200){
           //   totalRealNumberReapeat100 = totalRealNumberReapeat100 + 200
@@ -680,9 +1362,88 @@ const mainFn = (num1, title = '') => {
   } else {
     listItem.textContent = "";
     numberPlays.textContent = "";
+    listNumberPlays.textContent = "";
     let tempNum = +num1;
 
+    if (numberTime % 10000 == 960) {
+      startPlaying = true
+    }
+    if (numberTime % 10000 == 1280) {
+      startPlaying = false
+      totalNumberNeedPlay = 0
+    }
+
     timeNumber.textContent = convertNumberToTime(numberTime)
+
+    {
+      // console.log('so dau index: ', indexNumber);
+      let tempLent = numbers[preventNumber].length - 2
+      // console.log(numbers[preventNumber][tempLent]);
+
+      if (indexNumber >= 0 && numbers[preventNumber][tempLent] != undefined) {
+        if (isSameNumber(numbers[preventNumber][tempLent], num1)) {
+          if (indexNumber >= 0 && indexNumber <= 4) {
+            if (indexNumber == 0) {
+              totalNumerPlayWithTable = totalNumerPlayWithTable + 1
+              // console.log(`Thang, tong tien: ${totalNumerPlayWithTable}`);
+
+            } else if (indexNumber == 1) {
+              totalNumerPlayWithTable = totalNumerPlayWithTable + 2
+              // console.log(`Thang, tong tien: ${totalNumerPlayWithTable}`);
+            } else if (indexNumber == 2) {
+              totalNumerPlayWithTable = totalNumerPlayWithTable + 4
+              // console.log(`Thang, tong tien: ${totalNumerPlayWithTable}`);
+            } else if (indexNumber == 3) {
+              totalNumerPlayWithTable = totalNumerPlayWithTable + 8
+              // console.log(`Thang, tong tien: ${totalNumerPlayWithTable}`);
+            } else if (indexNumber == 4) {
+              totalNumerPlayWithTable = totalNumerPlayWithTable + 16
+              // console.log(`Thang, tong tien: ${totalNumerPlayWithTable}`);
+            }
+            tongSoThang[indexNumber]++
+            checkThangHayThua = 1
+            numberCorrects[preventNumber].push({ num: num1, index: numbers[preventNumber].length })
+
+          }
+
+        } else {
+          if (indexNumber >= 0 && indexNumber <= 4) {
+            if (indexNumber == 0) {
+              totalNumerPlayWithTable = totalNumerPlayWithTable - 1
+              // console.log(`Thua, tong tien: ${totalNumerPlayWithTable}`);
+            } else if (indexNumber == 1) {
+              totalNumerPlayWithTable = totalNumerPlayWithTable - 2
+              // console.log(`Thua, tong tien: ${totalNumerPlayWithTable}`);
+            } else if (indexNumber == 2) {
+              totalNumerPlayWithTable = totalNumerPlayWithTable - 4
+              // console.log(`Thua, tong tien: ${totalNumerPlayWithTable}`);
+            } else if (indexNumber == 3) {
+              totalNumerPlayWithTable = totalNumerPlayWithTable - 8
+              // console.log(`Thua, tong tien: ${totalNumerPlayWithTable}`);
+            } else if (indexNumber == 4) {
+              totalNumerPlayWithTable = totalNumerPlayWithTable - 16
+              // console.log(`Thua, tong tien: ${totalNumerPlayWithTable}`);
+              numberInCorrects[preventNumber].push({ num: num1, index: numbers[preventNumber].length })
+
+              checkThangHayThua = 0
+              // handlerSendTele('zo danh thua 16 roi')
+              // audio.play();
+            }
+            tongSoThua[indexNumber]++
+
+          }
+
+        }
+
+        // console.log(isSameNumber(numbers[preventNumber][tempLent], num1), (numbers[preventNumber][tempLent], num1));
+        // console.log(
+        //   "----------------------------------------------"
+        // );
+      } else {
+        checkThangHayThua = -1
+      }
+
+    }
 
     // kiem tra nhung so nguoc voi ket qua da ra
     if (numbers[preventNumber].length >= 30) {
@@ -710,6 +1471,17 @@ const mainFn = (num1, title = '') => {
         }
       }
     }
+
+    // 
+    {
+      if (numbersNeedPlay.length > 0) {
+        listOfNumberNeedPlayAndNum.push({
+          numbersNeedPlay: [...numbersNeedPlay],
+          number: num1
+        })
+      }
+    }
+
 
     // kiem tra so trung voi so dang 11 22 33
     {
@@ -745,140 +1517,88 @@ const mainFn = (num1, title = '') => {
       });
     }
 
-    // kiem tra nhung so trung voi so cua danh sach so can danh bang 3
 
+    // kiem tra khi dau gio neu trong gio truoc dat du dieu kien o ham checkIsPlayThree thi set playing
     {
-      if (numbersNeedPlay.length == 3) {
-        let arrayNeedPlays1 = []
-        let arrayNeedPlays2 = []
-        const number1 = numbersNeedPlay[0].toString().split('')
-        const number2 = numbersNeedPlay[1].toString().split('')
-        const number3 = numbersNeedPlay[2].toString().split('')
+      if ((numberTime % 10000) % 80 == 0) {
+        listOfCorrectThree.forEach((item) => {
+          if (item.isPlay == returnTime(numberTime)) {
+            item.playing = true
+            audio.play();
 
-        if (number1.length == 2) {
-          arrayNeedPlays1.push(number1[0])
-          arrayNeedPlays2.push(number1[1])
-        } else if (number1.length == 1) {
-          arrayNeedPlays1.push('0')
-          arrayNeedPlays2.push(number1[0])
-        }
-
-        if (number2.length == 2) {
-          arrayNeedPlays1.push(number2[0])
-          arrayNeedPlays2.push(number2[1])
-        } else if (number2.length == 1) {
-          arrayNeedPlays1.push('0')
-          arrayNeedPlays2.push(number2[0])
-        }
-
-        if (number3.length == 2) {
-          arrayNeedPlays1.push(number3[0])
-          arrayNeedPlays2.push(number3[1])
-        } else if (number3.length == 1) {
-          arrayNeedPlays1.push('0')
-          arrayNeedPlays2.push(number3[0])
-        }
-
-        const listNum = num1.toString().split('')
-        let tempNum1
-        let tempNum2
-        if (listNum.length == 1) {
-          tempNum1 = 0
-          tempNum2 = listNum[0]
-        } else if (listNum.length == 2) {
-          tempNum1 = listNum[0]
-          tempNum2 = listNum[1]
-        }
-
-
-        const isSussces1 = arrayNeedPlays1.find(num => num == tempNum1)
-        const isSussces2 = arrayNeedPlays2.find(num => num == tempNum2)
-        if (isSussces1 && isSussces2) {
-          totalNumNeedPlay = totalNumNeedPlay + 90
-          var itemMoney = document.createElement("li");
-          itemMoney.classList.add("green");
-          itemMoney.textContent = `Thang: ${totalNumNeedPlay}`;
-          totalNumNeedPlayEl.appendChild(itemMoney);
-        } else {
-          totalNumNeedPlay = totalNumNeedPlay - 9
-          var itemMoney = document.createElement("li");
-          itemMoney.classList.add("red");
-          itemMoney.textContent = `Thua: ${totalNumNeedPlay}`;
-          totalNumNeedPlayEl.appendChild(itemMoney);
-        }
+            console.log(`Bat dau danh so: ${item.name} o gio: ${item.isPlay} ${item.playing}`);
+          }
+        })
       }
     }
 
 
+    // kiem tra neu dang playing thi danh trong 2h tiep theo
     {
-      if (numbersNeedPlay.length == 4) {
-        let arrayNeedPlays1 = []
-        let arrayNeedPlays2 = []
-        const number1 = numbersNeedPlay[0].toString().split('')
-        const number2 = numbersNeedPlay[1].toString().split('')
-        const number3 = numbersNeedPlay[2].toString().split('')
-        const number4 = numbersNeedPlay[3].toString().split('')
+      listOfCorrectThree.forEach((item) => {
+        if (item.playing == true) {
+          const isNumberNeedPlay = numbersNeedPlay.find((num) => {
+            switch (item.name) {
+              case 'Same number':
+                return num == tempNum;
+              case 'Less one':
+                return num == tempNum + 1;
+              case 'Less two':
+                return num == tempNum + 2;
+              case 'Less ten':
+                return num == tempNum + 10;
+              case 'Than one':
+                return num == tempNum - 1;
+              case 'Than two':
+                return num == tempNum - 2;
+              case 'Than ten':
+                return num == tempNum - 10;
+              case 'Reverse number':
+                if (tempNum < 10)
+                  return num * 10 == tempNum;
+                return num.toString().split("").reverse().join("") == tempNum;
+              default:
+                return false;
+            }
+          });
+          if (isNumberNeedPlay) {
+            item.playing = false
+            if (item.totalBet <= 80) {
+              item.totalWin = item.totalWin + 99
+            } else if (item.totalBet > 80 && item.totalBet <= 170) {
+              item.totalWin = item.totalWin + 198
+            } else if (item.totalBet > 160 && item.totalBet <= 220) {
+              item.totalWin = item.totalWin + 297
+            }
+            console.info(`Da trung khi dang danh: ${item.name} o gio: ${numberTime} so trung: ${tempNum} tong cuoc: ${item.totalBet} tong thang: ${item.totalWin}`);
 
-        if (number1.length == 2) {
-          arrayNeedPlays1.push(number1[0])
-          arrayNeedPlays2.push(number1[1])
-        } else if (number1.length == 1) {
-          arrayNeedPlays1.push('0')
-          arrayNeedPlays2.push(number1[0])
+            item.totalBet = 0
+
+            let totalWinBet = listOfCorrectThree.reduce((acc, curr) => acc + curr.totalWin, 0)
+            console.error(`Tong tien thang hien tai: ${totalWinBet}`);
+
+          } else {
+            if (item.totalBet > 220 || parseInt(item.isPlay) + 2 == returnTime(numberTime)) {
+              console.warn(`Dung danh nua vi thua qua nhieu: ${item.name} o gio: ${numberTime} tien thua: ${item.totalBet} tong thua : ${item.totalWin}`);
+              item.playing = false
+              item.totalBet = 0
+              let totalWinBet = listOfCorrectThree.reduce((acc, curr) => acc + curr.totalWin, 0)
+              console.error(`Tong tien thang hien tai: ${totalWinBet}`);
+            }
+            else if (item.totalBet <= 80) {
+              item.totalBet = item.totalBet + numbersNeedPlay.length
+              item.totalWin = item.totalWin - numbersNeedPlay.length
+            } else if (item.totalBet > 80 && item.totalBet <= 170) {
+              item.totalBet = item.totalBet + numbersNeedPlay.length * 2
+              item.totalWin = item.totalWin - numbersNeedPlay.length * 2
+            } else if (item.totalBet > 160 && item.totalBet <= 220) {
+              item.totalBet = item.totalBet + numbersNeedPlay.length * 3
+              item.totalWin = item.totalWin - numbersNeedPlay.length * 3
+            }
+
+          }
         }
-
-        if (number2.length == 2) {
-          arrayNeedPlays1.push(number2[0])
-          arrayNeedPlays2.push(number2[1])
-        } else if (number2.length == 1) {
-          arrayNeedPlays1.push('0')
-          arrayNeedPlays2.push(number2[0])
-        }
-
-        if (number3.length == 2) {
-          arrayNeedPlays1.push(number3[0])
-          arrayNeedPlays2.push(number3[1])
-        } else if (number3.length == 1) {
-          arrayNeedPlays1.push('0')
-          arrayNeedPlays2.push(number3[0])
-        }
-
-        if (number4.length == 2) {
-          arrayNeedPlays1.push(number4[0])
-          arrayNeedPlays2.push(number4[1])
-        } else if (number4.length == 1) {
-          arrayNeedPlays1.push('0')
-          arrayNeedPlays2.push(number4[0])
-        }
-
-        const listNum = num1.toString().split('')
-        let tempNum1
-        let tempNum2
-        if (listNum.length == 1) {
-          tempNum1 = 0
-          tempNum2 = listNum[0]
-        } else if (listNum.length == 2) {
-          tempNum1 = listNum[0]
-          tempNum2 = listNum[1]
-        }
-
-
-        const isSussces1 = arrayNeedPlays1.find(num => num == tempNum1)
-        const isSussces2 = arrayNeedPlays2.find(num => num == tempNum2)
-        if (isSussces1 && isSussces2) {
-          totalNumNeedPlay4 = totalNumNeedPlay4 + 83
-          var itemMoney = document.createElement("li");
-          itemMoney.classList.add("green");
-          itemMoney.textContent = `Thang: ${totalNumNeedPlay4}`;
-          totalNumNeedPlay4El.appendChild(itemMoney);
-        } else {
-          totalNumNeedPlay4 = totalNumNeedPlay4 - 16
-          var itemMoney = document.createElement("li");
-          itemMoney.classList.add("red");
-          itemMoney.textContent = `Thua: ${totalNumNeedPlay4}`;
-          totalNumNeedPlay4El.appendChild(itemMoney);
-        }
-      }
+      })
     }
 
     // kiem tra nhung so trung voi ket qua da ra
@@ -898,6 +1618,13 @@ const mainFn = (num1, title = '') => {
 
         handleCalculatorNumber(listOfSameNumber, 'Same number')
 
+        // tinh toan 3 so dung ket qua tra ve thi gio sau co dung la trung khong
+
+        {
+
+
+        }
+
 
 
         let tam = 0;
@@ -913,6 +1640,8 @@ const mainFn = (num1, title = '') => {
 
 
       }
+      checkIsPlayThree(listOfSameNumber, 'Same number')
+
 
       const reverseNumber = numbersNeedPlay.find((num) => {
         if (num < 10)
@@ -921,27 +1650,6 @@ const mainFn = (num1, title = '') => {
       });
       if (reverseNumber) {
 
-        if (moneyLargeNumber < moneyPreSentNumber) {
-          moneyLargeNumber = moneyPreSentNumber
-          moneyLargeNumberEl.textContent = moneyLargeNumber
-        }
-
-        if (tempLargeIndex < tempIndex) {
-          tempLargeIndex = tempIndex
-          indexLargeTempEl.textContent = tempLargeIndex
-        }
-
-        listTempIndex.push(tempIndex)
-        // console.log('list Temp Index: ', listTempIndex)
-
-        listIndexNumberMoneyEl.textContent = listTempIndex.join(' | ')
-
-        if (tempIndex < 4) moneyWinlosNumber = moneyWinlosNumber + (99 * tempIndex) - (numbersNeedPlay.length * tempIndex)
-        moneyPreSentNumber = 0
-        tempIndex = 1
-        indexTempEl.textContent = tempIndex
-        moneyPreSentNumberEl.textContent = moneyPreSentNumber
-        moneyWinlosNumberEl.textContent = moneyWinlosNumber
 
         listOfReverseNumber.push({
           id: numberTime,
@@ -952,19 +1660,9 @@ const mainFn = (num1, title = '') => {
         handleCalculatorNumber(listOfReverseNumber, 'Reverse Number')
 
       } else {
-        if (tempIndex < 4) {
-          if (tempIndex * 70 < moneyPreSentNumber) {
-            tempIndex = tempIndex + 1
-            indexTempEl.textContent = tempIndex
-          }
 
-          moneyPreSentNumber = moneyPreSentNumber + (numbersNeedPlay.length * tempIndex)
-          moneyWinlosNumber = moneyWinlosNumber - (numbersNeedPlay.length * tempIndex)
-
-          moneyWinlosNumberEl.textContent = moneyWinlosNumber
-          moneyPreSentNumberEl.textContent = moneyPreSentNumber
-        }
       }
+      checkIsPlayThree(listOfReverseNumber, 'Reverse number')
 
       const lessOneNumber = numbersNeedPlay.find((num) => {
         return num == tempNum + 1;
@@ -978,6 +1676,7 @@ const mainFn = (num1, title = '') => {
 
         handleCalculatorNumber(listOfLessOneNumber, "Less One")
       }
+      checkIsPlayThree(listOfLessOneNumber, 'Less one')
 
       const lessTwoNumber = numbersNeedPlay.find((num) => {
         return num == tempNum + 2;
@@ -990,6 +1689,7 @@ const mainFn = (num1, title = '') => {
         });
         handleCalculatorNumber(listOfLessTwoNumber, "Less Two")
       }
+      checkIsPlayThree(listOfLessTwoNumber, 'Less two')
 
       const lessTenNumber = numbersNeedPlay.find((num) => {
         return num == tempNum + 10;
@@ -1002,6 +1702,7 @@ const mainFn = (num1, title = '') => {
         });
         handleCalculatorNumber(listOfLessTenNumber, "Less Ten")
       }
+      checkIsPlayThree(listOfLessTenNumber, 'Less ten')
 
       const thanOneNumber = numbersNeedPlay.find((num) => {
         return num == tempNum - 1;
@@ -1014,6 +1715,7 @@ const mainFn = (num1, title = '') => {
         });
         handleCalculatorNumber(listOfThanOneNumber, 'Than One')
       }
+      checkIsPlayThree(listOfThanOneNumber, 'Than one')
 
       const thanTwoNumber = numbersNeedPlay.find((num) => {
         return num == tempNum - 2;
@@ -1026,6 +1728,7 @@ const mainFn = (num1, title = '') => {
         });
         handleCalculatorNumber(listOfThanTwoNumber, "Than Two")
       }
+      checkIsPlayThree(listOfThanTwoNumber, 'Than two')
 
       const thanTenNumber = numbersNeedPlay.find((num) => {
         return num == tempNum - 10;
@@ -1038,6 +1741,7 @@ const mainFn = (num1, title = '') => {
         });
         handleCalculatorNumber(listOfThanTenNumber, 'Than Ten')
       }
+      checkIsPlayThree(listOfThanTenNumber, 'Than ten')
     }
 
     listNumberCorrect.innerHTML = "Danh sach index: ";
@@ -1073,6 +1777,7 @@ const mainFn = (num1, title = '') => {
     }
 
     numbersNeedPlay = [];
+    numbersNeedPlays = [];
 
     numbers[preventNumber].push(num1);
 
@@ -1146,18 +1851,177 @@ const mainFn = (num1, title = '') => {
         item.classList.add("isNumberPlay");
       }
 
+
+
+
       numberPlays.textContent = numbersNeedPlay.join("|");
+
+
 
       probalityOfANummbers[i] = (
         (probalityNumber[i] / totalNumber) *
         100
       ).toFixed(2);
-      let listNumber = numbers[i].join(" ");
+
+      let listNumber = ""
+
+      for (let j = 0; j < numbers[i].length; j++) {
+        if (numberCorrects[i].find(data => data.index == j)) {
+          listNumber += `<span class="highlight">${numbers[i][j]}</span> `;
+        }
+        else if (numberInCorrects[i].find(data => data.index == j)) {
+          listNumber += `<span class="lowlight">${numbers[i][j]}</span> `;
+        } else {
+          listNumber += `${numbers[i][j]} `;
+        }
+      }
+
       item.innerHTML = `${i < 10 ? "0" : ""}${i}: ${probalityNumber[i]
         }| ${listNumber}`;
+
+
+
+
       listItem.appendChild(item);
     }
 
+
+    let lent = numbers[presentNumber].length;
+    if (numbers[presentNumber][lent - 1] == numbers[presentNumber][lent - 3]) {
+      listOfGap2Number.push({
+        id: numberTime,
+        time: convertNumberToTime(numberTime),
+        number: num1,
+      });
+    }
+    if (listOfNumberNeedPlay[8].isPlay == 1) {
+      let numnum = numbers[preventNumber][numbers[preventNumber].length - 2]
+
+      if (numnum < 10) {
+        numbersNeedPlays.push(`0${numnum}`)
+      }
+      else numbersNeedPlays.push(numnum)
+    }
+
+    // {
+    //   indexNumber = 0
+    //   let tempLent = numbers[preventNumber].length - 1
+    //   // for (let i = tempLent; i >= 2; i--) {
+    //   //   if (isSameNumber(numbers[preventNumber][i], numbers[preventNumber][i - 2])) {
+    //   //     if (indexNumber == 0) {
+    //   //       console.log('Danh x1', preventNumber)
+    //   //     } else if (indexNumber == 1) {
+    //   //       console.log('Danh x2', preventNumber)
+    //   //     } else if (indexNumber == 2) {
+    //   //       console.log('Danh x4', preventNumber)
+    //   //     } else if (indexNumber == 3) {
+    //   //       console.log('Danh x8', preventNumber)
+    //   //     } else if (indexNumber == 4) {
+    //   //       console.log('Danh x16', preventNumber)
+    //   //     } else if (indexNumber > 4) {
+    //   //       console.log(`Thua roi bro oi! ${indexNumber} so hien tai: ${preventNumber}`)
+    //   //     }
+    //   //     break;
+    //   //   } else {
+    //   //     indexNumber++
+    //   //   }
+
+
+
+    //   // }
+
+    // }
+
+    if (numbersNeedPlay.length > 0) {
+      listOfNumberNeedPlay.forEach((num) => {
+        numbersNeedPlay.forEach((numPlay) => {
+
+          switch (num.name) {
+            case 'Same number':
+              if (listOfNumberNeedPlay[0].isPlay == 1) {
+                if (numPlay < 10) {
+                  numbersNeedPlays.push(`0${numPlay}`)
+                }
+                else numbersNeedPlays.push(numPlay)
+              }
+              break;
+            case 'Than one':
+              if (listOfNumberNeedPlay[1].isPlay == 1) {
+                if (numPlay >= 99) { }
+                else if (numPlay < 9) {
+                  numbersNeedPlays.push(`0${numPlay + 1}`)
+                }
+                else numbersNeedPlays.push(numPlay + 1)
+              }
+              break;
+            case 'Than two':
+              if (listOfNumberNeedPlay[2].isPlay == 1) {
+                if (numPlay >= 98) { }
+                else if (numPlay < 8) {
+                  numbersNeedPlays.push(`0${numPlay + 2}`)
+                }
+                else numbersNeedPlays.push(numPlay + 2)
+              }
+              break;
+            case 'Than ten':
+              if (listOfNumberNeedPlay[3].isPlay == 1) {
+                if (numPlay >= 90) { }
+                else numbersNeedPlays.push(numPlay + 10)
+              }
+              break;
+            case 'Less one':
+              if (listOfNumberNeedPlay[4].isPlay == 1) {
+                if (numPlay < 1) { }
+                else if (numPlay < 11) {
+                  numbersNeedPlays.push(`0${numPlay - 1}`)
+                }
+                else numbersNeedPlays.push(numPlay - 1)
+              }
+              break;
+            case 'Less two':
+              if (listOfNumberNeedPlay[5].isPlay == 1) {
+                if (numPlay < 2) { }
+                else if (numPlay < 12) {
+                  numbersNeedPlays.push(`0${numPlay - 2}`)
+                }
+                else numbersNeedPlays.push(numPlay - 2)
+              }
+              break;
+            case 'Less ten':
+              if (listOfNumberNeedPlay[6].isPlay == 1) {
+                if (numPlay < 10) {
+                }
+                else numbersNeedPlays.push(numPlay - 10)
+              }
+              break;
+            case 'Reverse number':
+              if (listOfNumberNeedPlay[7].isPlay == 1) {
+
+                if (numPlay < 10) {
+                  numbersNeedPlays.push(numPlay * 10)
+                } else {
+                  numbersNeedPlays.push(numPlay.toString().split("").reverse().join(""))
+                }
+              }
+              break;
+
+            default:
+              break;
+          }
+        })
+
+      });
+
+    }
+
+
+
+    listNumberPlays.textContent = numbersNeedPlays.join(" ");
+
+    if (startPlaying) {
+      totalNumberNeedPlay = totalNumberNeedPlay + numbersNeedPlay.length;
+      // console.log("Tong so tien da danh: ", totalNumberNeedPlay);
+    }
     dataAnalysis.appendChild(allNumber);
     dataAnalysis20.appendChild(twentyNumberLast);
     dataAnalysis30.appendChild(thirdtyNumberLast);
@@ -1170,6 +2034,33 @@ const mainFn = (num1, title = '') => {
   } else {
     numberTime = parseInt(title)
     titleNumber.textContent = numberTime
+  }
+  //  && listSameNumber.lastChild.previousElementSibling.classList.contains('green')
+  // listSameNumber.lastChild.classList.contains('green') && 
+  {
+    if (listSameNumber.childElementCount > 2) {
+      if (listSameNumber.lastChild.classList.contains('green') && listSameNumber.lastChild.previousElementSibling.classList.contains('red')) {
+        // console.log('chuan bi tinh than danh 11 22 33')
+        // handlerSendTele(`Chuan bi danh 11 22 33 ${numberTime} ${convertNumberToTime(numberTime)}}`)
+
+
+        numbersNeedPlay.forEach((num) => {
+          const sameTwoNumber1 = num.toString().split("");
+          if (
+            (sameTwoNumber1.length == 2 &&
+              sameTwoNumber1[0] == sameTwoNumber1[1]) ||
+            num == 0
+          ) {
+            // audio.play();
+            // console.log('zo danh so trung 11 22 33')
+            // handlerSendTele(`Zo danh 11 22 33 ${numberTime} ${convertNumberToTime(numberTime)}}`)
+          }
+        });
+
+      }
+
+    }
+
   }
 
   sameNumberEl.innerHTML = listOfSameNumber
@@ -1213,6 +2104,12 @@ const mainFn = (num1, title = '') => {
       return `<li>${ob.id} ${ob.time} ${ob.number}</li>`;
     })
     .join("");
+
+  gap2NumberEl.innerHTML = listOfGap2Number
+    .map((ob) => {
+      return `<li>${ob.id} ${ob.time} ${ob.number}</li>`;
+    })
+    .join("");
   number.value = null;
 };
 
@@ -1223,6 +2120,8 @@ const getListTaiXiu1 = (num) => {
         var spanItem = document.createElement('span')
         spanItem.textContent = 'X'
         listOfTX1.lastChild.appendChild(spanItem)
+        listOfTX1.scrollLeft = listOfTX1.scrollWidth;
+
       }
       else {
         var itemTX = document.createElement("li");
@@ -1231,6 +2130,8 @@ const getListTaiXiu1 = (num) => {
         itemTX.classList.add('blue')
         itemTX.appendChild(spanItem);
         listOfTX1.appendChild(itemTX);
+        listOfTX1.scrollLeft = listOfTX1.scrollWidth;
+
         tempTX1 = 0 // gan tri la xiu
       }
     } else {
@@ -1238,6 +2139,8 @@ const getListTaiXiu1 = (num) => {
         var spanItem = document.createElement('span')
         spanItem.textContent = 'T'
         listOfTX1.lastChild.appendChild(spanItem)
+        listOfTX1.scrollLeft = listOfTX1.scrollWidth;
+
       }
       else {
         var itemTX = document.createElement("li");
@@ -1246,6 +2149,8 @@ const getListTaiXiu1 = (num) => {
         itemTX.appendChild(spanItem);
         itemTX.classList.add('red')
         listOfTX1.appendChild(itemTX);
+        listOfTX1.scrollLeft = listOfTX1.scrollWidth;
+
         tempTX1 = 1
       }
     }
@@ -1263,10 +2168,13 @@ const getListTaiXiu1 = (num) => {
     }
     itemTX.appendChild(spanItem);
     listOfTX1.appendChild(itemTX);
+    listOfTX1.scrollLeft = listOfTX1.scrollWidth;
+
   }
 
   if (listOfTX1.lastChild) {
-    hanldeWithTX(listOfTX1, 'so 1')
+    handleTxThan8(listOfTX1, 'Số đầu', num)
+    hanldeWithTX(listOfTX1, 'Số đầu')
     // if (listOfTX1.lastChild.childElementCount == 2) {
     //   numTemp1 = numTemp1 + 1
 
@@ -1276,6 +2184,7 @@ const getListTaiXiu1 = (num) => {
     //   } else if (numTemp1 == 5) {
     //     tempNum = 3
     //   } else if (numTemp1 == 6) {
+
     //     tempNum = 8
     //   }
     //   else if (numTemp1 == 7) {
@@ -1328,6 +2237,8 @@ const getListTaiXiu2 = (num) => {
         var spanItem = document.createElement('span')
         spanItem.textContent = 'X'
         listOfTX2.lastChild.appendChild(spanItem)
+        listOfTX2.scrollLeft = listOfTX2.scrollWidth;
+
       }
       else {
         var itemTX = document.createElement("li");
@@ -1336,6 +2247,8 @@ const getListTaiXiu2 = (num) => {
         itemTX.classList.add('blue')
         itemTX.appendChild(spanItem);
         listOfTX2.appendChild(itemTX);
+        listOfTX2.scrollLeft = listOfTX2.scrollWidth;
+
         tempTX2 = 0 // gan tri la xiu
       }
     } else {
@@ -1343,6 +2256,8 @@ const getListTaiXiu2 = (num) => {
         var spanItem = document.createElement('span')
         spanItem.textContent = 'T'
         listOfTX2.lastChild.appendChild(spanItem)
+        listOfTX2.scrollLeft = listOfTX2.scrollWidth;
+
       }
       else {
         var itemTX = document.createElement("li");
@@ -1351,6 +2266,8 @@ const getListTaiXiu2 = (num) => {
         itemTX.appendChild(spanItem);
         itemTX.classList.add('red')
         listOfTX2.appendChild(itemTX);
+        listOfTX2.scrollLeft = listOfTX2.scrollWidth;
+
         tempTX2 = 1
       }
     }
@@ -1368,9 +2285,12 @@ const getListTaiXiu2 = (num) => {
     }
     itemTX.appendChild(spanItem);
     listOfTX2.appendChild(itemTX);
+    listOfTX2.scrollLeft = listOfTX2.scrollWidth;
+
   }
 
   if (listOfTX2.lastChild) {
+    handleTxThan8(listOfTX2, 'Số hai', num)
     hanldeWithTX(listOfTX2, 'so 2')
     // if (listOfTX2.lastChild.childElementCount == 2) {
     //   numTemp2++
@@ -1431,6 +2351,8 @@ const getListTaiXiu3 = (num) => {
         var spanItem = document.createElement('span')
         spanItem.textContent = 'X'
         listOfTX3.lastChild.appendChild(spanItem)
+        listOfTX3.scrollLeft = listOfTX3.scrollWidth;
+
       }
       else {
         var itemTX = document.createElement("li");
@@ -1439,6 +2361,8 @@ const getListTaiXiu3 = (num) => {
         itemTX.classList.add('blue')
         itemTX.appendChild(spanItem);
         listOfTX3.appendChild(itemTX);
+        listOfTX3.scrollLeft = listOfTX3.scrollWidth;
+
         tempTX3 = 0 // gan tri la xiu
       }
     } else {
@@ -1446,6 +2370,8 @@ const getListTaiXiu3 = (num) => {
         var spanItem = document.createElement('span')
         spanItem.textContent = 'T'
         listOfTX3.lastChild.appendChild(spanItem)
+        listOfTX3.scrollLeft = listOfTX3.scrollWidth;
+
       }
       else {
         var itemTX = document.createElement("li");
@@ -1454,6 +2380,8 @@ const getListTaiXiu3 = (num) => {
         itemTX.appendChild(spanItem);
         itemTX.classList.add('red')
         listOfTX3.appendChild(itemTX);
+        listOfTX3.scrollLeft = listOfTX3.scrollWidth;
+
         tempTX3 = 1
       }
     }
@@ -1471,9 +2399,12 @@ const getListTaiXiu3 = (num) => {
     }
     itemTX.appendChild(spanItem);
     listOfTX3.appendChild(itemTX);
+    listOfTX3.scrollLeft = listOfTX3.scrollWidth;
+
   }
 
   if (listOfTX3.lastChild) {
+    handleTxThan8(listOfTX3, "Số ba", num);
     hanldeWithTX(listOfTX3, 'so 3')
     // if (listOfTX3.lastChild.childElementCount == 2) {
     //   numTemp3++
@@ -1534,6 +2465,9 @@ const getListTaiXiu4 = (num) => {
         var spanItem = document.createElement('span')
         spanItem.textContent = 'X'
         listOfTX4.lastChild.appendChild(spanItem)
+        listOfTX4.scrollLeft = listOfTX4.scrollWidth;
+
+
       }
       else {
         var itemTX = document.createElement("li");
@@ -1543,12 +2477,18 @@ const getListTaiXiu4 = (num) => {
         itemTX.appendChild(spanItem);
         listOfTX4.appendChild(itemTX);
         tempTX4 = 0 // gan tri la xiu
+        listOfTX4.scrollLeft = listOfTX4.scrollWidth;
+
+
       }
     } else {
       if (tempTX4 == 1) { // gia tri truoc la tai
         var spanItem = document.createElement('span')
         spanItem.textContent = 'T'
         listOfTX4.lastChild.appendChild(spanItem)
+        listOfTX4.scrollLeft = listOfTX4.scrollWidth;
+
+
       }
       else {
         var itemTX = document.createElement("li");
@@ -1558,6 +2498,9 @@ const getListTaiXiu4 = (num) => {
         itemTX.classList.add('red')
         listOfTX4.appendChild(itemTX);
         tempTX4 = 1
+        listOfTX4.scrollLeft = listOfTX4.scrollWidth;
+
+
       }
     }
   } else {
@@ -1574,9 +2517,13 @@ const getListTaiXiu4 = (num) => {
     }
     itemTX.appendChild(spanItem);
     listOfTX4.appendChild(itemTX);
+    listOfTX4.scrollLeft = listOfTX4.scrollWidth;
+
+
   }
   //xu ly o day cung dc
   if (listOfTX4.lastChild) {
+    handleTxThan8(listOfTX4, 'Số bốn', num)
     hanldeWithTX(listOfTX4, 'so 4')
     // if (listOfTX4.lastChild.childElementCount == 2) {
     //   numTemp4++
@@ -1639,6 +2586,9 @@ const getListTaiXiu5 = (num) => {
         var spanItem = document.createElement('span')
         spanItem.textContent = 'X'
         listOfTX5.lastChild.appendChild(spanItem)
+        listOfTX5.scrollLeft = listOfTX5.scrollWidth;
+
+
       }
       else {
         var itemTX = document.createElement("li");
@@ -1647,6 +2597,8 @@ const getListTaiXiu5 = (num) => {
         itemTX.classList.add('blue')
         itemTX.appendChild(spanItem);
         listOfTX5.appendChild(itemTX);
+        listOfTX5.scrollLeft = listOfTX5.scrollWidth;
+
         tempTX5 = 0 // gan tri la xiu
       }
     } else {
@@ -1654,6 +2606,8 @@ const getListTaiXiu5 = (num) => {
         var spanItem = document.createElement('span')
         spanItem.textContent = 'T'
         listOfTX5.lastChild.appendChild(spanItem)
+        listOfTX5.scrollLeft = listOfTX5.scrollWidth;
+
       }
       else {
         var itemTX = document.createElement("li");
@@ -1662,6 +2616,8 @@ const getListTaiXiu5 = (num) => {
         itemTX.appendChild(spanItem);
         itemTX.classList.add('red')
         listOfTX5.appendChild(itemTX);
+        listOfTX5.scrollLeft = listOfTX5.scrollWidth;
+
         tempTX5 = 1
       }
     }
@@ -1679,9 +2635,12 @@ const getListTaiXiu5 = (num) => {
     }
     itemTX.appendChild(spanItem);
     listOfTX5.appendChild(itemTX);
+    listOfTX5.scrollLeft = listOfTX5.scrollWidth;
+
   }
 
   if (listOfTX5.lastChild) {
+    handleTxThan8(listOfTX5, "Số năm", num);
     hanldeWithTX(listOfTX5, 'so 5')
     // if (listOfTX5.lastChild.childElementCount == 2) {
     //   numTemp5++
